@@ -1,0 +1,11 @@
+{
+    "name": "Undefined.Monetization.Tests",
+    "references": [
+        "Undefined.Monetization"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": []
+}

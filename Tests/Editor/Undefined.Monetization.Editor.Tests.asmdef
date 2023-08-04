@@ -1,0 +1,14 @@
+{
+    "name": "Undefined.Monetization.Editor.Tests",
+    "references": [
+        "Undefined.Monetization.Editor",
+        "Undefined.Monetization"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": []
+}
