@@ -91,7 +91,7 @@ public class Advertisements : MonoBehaviour
     private bool hideBanners;
 
     //if true displays debug messages, enabled in Settings Window
-    internal bool debug;
+    public bool debug;
     //stores plugin all settings
     internal AdSettings adSettings;
 

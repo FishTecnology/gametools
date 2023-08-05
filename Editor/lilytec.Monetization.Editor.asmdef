@@ -2,7 +2,10 @@
     "name": "lilytec.Monetization.Editor",
     "rootNamespace": "",
     "references": [
-        "lilytec.Monetization"
+        "lilytec.Monetization",
+        "UnityEditor.Purchasing",
+        "UnityEngine.Purchasing.Stores",
+        "GoogleMobileAds.Editor"
     ],
     "includePlatforms": [
         "Editor"

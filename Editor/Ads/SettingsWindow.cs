@@ -69,6 +69,8 @@ namespace GleyMobileAds
 
             string path = $"{rootFolder}/Scripts/Version.txt";
 
+            Debug.Log(rootFolder);
+            
             StreamReader reader = new StreamReader(path);
             string longVersion = JsonUtility.FromJson<Gley.Common.AssetVersion>(reader.ReadToEnd()).longVersion;
 
@@ -470,7 +472,8 @@ namespace GleyMobileAds
         {
             if (!File.Exists(Application.dataPath + "/GoogleMobileAds/Editor/GleyAdmobPatch.cs"))
             {
-                AssetDatabase.ImportPackage(Application.dataPath + "/GleyPlugins/Ads/Patches/AdmobPatch.unitypackage", false);
+               // AssetDatabase.ImportPackage(Application.dataPath + "/GleyPlugins/Ads/Patches/AdmobPatch.unitypackage", false);
+                AssetDatabase.ImportPackage(rootFolder + "/Patches/AdmobPatch.unitypackage", false);
             }
             AddPreprocessorDirective(Gley.Common.Constants.USE_ADMOB_PATCH, false, BuildTargetGroup.Android);
             AddPreprocessorDirective(Gley.Common.Constants.USE_ADMOB_PATCH, false, BuildTargetGroup.iOS);

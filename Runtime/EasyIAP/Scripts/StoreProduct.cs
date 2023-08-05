@@ -37,8 +37,8 @@ public class StoreProduct
     public string isoCurrencyCode;
     public string receipt;
     internal string localizedDescription;
-    internal string localizedTitle;
-    internal bool active;
+    public string localizedTitle;
+    public bool active;
     internal SubscriptionInfo subscriptionInfo;
 
 

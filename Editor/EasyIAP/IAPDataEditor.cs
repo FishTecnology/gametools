@@ -3,7 +3,7 @@
     using UnityEditor;
 
     [CustomEditor(typeof(IAPSettings))]
-    public class AdSettingsEditor : Editor
+    public class IAPSettingsEditor : Editor
     {
         //hide settings in inspector
         public override void OnInspectorGUI()
