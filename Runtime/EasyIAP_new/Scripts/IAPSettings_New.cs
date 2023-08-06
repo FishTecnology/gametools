@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using _Common.Exchange;
+using EasyIAP_new.Scripts;
 using UnityEngine;
 
 namespace _Common.IAP_Replace_AssetID

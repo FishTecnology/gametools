@@ -5,9 +5,9 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.RegularExpressions;
-using _Common.Exchange;
 using _Common.IAP_Replace_AssetID;
 using CommonHandler;
+using EasyIAP_new.Scripts;
 using UnityEditor;
 using UnityEngine;
 
@@ -281,7 +281,7 @@ namespace Editor._CommonEditor
                    
                     localShopProducts[i].assetID = EditorGUILayout.IntField("AssetID:", localShopProducts[i].assetID);
                     
-                    localShopProducts[i].productType = (_Common.Exchange.ProductType)EditorGUILayout.EnumPopup("Product Type:", localShopProducts[i].productType);
+                    localShopProducts[i].productType = (EasyIAP_new.Scripts.ProductType)EditorGUILayout.EnumPopup("Product Type:", localShopProducts[i].productType);
                     
                     localShopProducts[i].value = EditorGUILayout.IntField("Reward Value:", localShopProducts[i].value);
 

@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using EasyIAP_new.Scripts;
+using UnityEngine.Events;
 #if GleyIAPiOS || GleyIAPGooglePlay || GleyIAPAmazon || GleyIAPMacOS || GleyIAPWindows
 #define GleyIAPEnabled
 #endif
@@ -67,7 +70,7 @@ namespace EasyIAP_new.Scripts
             var options = new InitializationOptions().SetEnvironmentName("production");
             await UnityServices.InitializeAsync(options);
 #else
-        public void InitializeIAPManager(UnityAction<IAPOperationStatus, string, List<StoreProduct>> InitComplete)
+        public void InitializeIAPManager(UnityAction<_Common.Exchange.IAPOperationStatus, string, List<StoreProcut_ID>> InitComplete)
         {
 #endif
 
@@ -719,22 +722,22 @@ public class IAPManager
         return false;
     }
 
-    public void InitializeIAPManager(UnityAction<IAPOperationStatus, string, List<StoreProcut_ID>> InitComplete)
+    public void InitializeIAPManager(UnityAction<EasyIAP_new.Scripts.IAPOperationStatus, string, List<StoreProcut_ID>> InitComplete)
     {
 
     }
 
-    public void BuyProduct(int assetID, UnityAction<IAPOperationStatus, string, StoreProcut_ID> OnCompleteMethod)
+    public void BuyProduct(int assetID, UnityAction<EasyIAP_new.Scripts.IAPOperationStatus, string, StoreProcut_ID> OnCompleteMethod)
     {
 
     }
 
-    public void RestorePurchases(UnityAction<IAPOperationStatus, string, StoreProcut_ID> OnCompleteMethod)
+    public void RestorePurchases(UnityAction<EasyIAP_new.Scripts.IAPOperationStatus, string, StoreProcut_ID> OnCompleteMethod)
     {
 
     }
 
-    public void RestorePurchases(UnityAction< IAPOperationStatus, string, StoreProcut_ID> OnCompleteMethod, UnityAction RestoreDone)
+    public void RestorePurchases(UnityAction<EasyIAP_new.Scripts. IAPOperationStatus, string, StoreProcut_ID> OnCompleteMethod, UnityAction RestoreDone)
     {
     }
     public int GetValue(int assetID)

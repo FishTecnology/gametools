@@ -11,7 +11,7 @@ namespace _Common.IAP_Replace_AssetID.Product
         //配置资源
         public Image productIcon;
         public string productionID = "com.lilytec.appName.product";
-        public Exchange.ProductType productType = Exchange.ProductType.Consumable;
+        public EasyIAP_new.Scripts.ProductType productType = EasyIAP_new.Scripts.ProductType.Consumable;
 
 
         public void LoadProductItem (string prudciID = "com.lilytec.appName.product") {

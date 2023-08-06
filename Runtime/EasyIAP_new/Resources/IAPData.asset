@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 852f0536d4214964860eb69b25261536, type: 3}
   m_Name: IAPData
   m_EditorClassIdentifier: 
-  debug: 1
+  debug: 0
   useReceiptValidation: 0
   usePlaymaker: 0
   useBolt: 0
   useGameFlow: 0
-  useForGooglePlay: 1
+  useForGooglePlay: 0
   useForAmazon: 0
   useForIos: 0
   useForMac: 0

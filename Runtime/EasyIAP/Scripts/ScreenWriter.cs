@@ -1,7 +1,4 @@
-﻿using _Common.IAP_Replace_AssetID;
-using EasyIAP_new.Scripts;
-
-namespace GleyEasyIAP
+﻿namespace GleyEasyIAP
 {
     using UnityEngine;
     // writes on screen

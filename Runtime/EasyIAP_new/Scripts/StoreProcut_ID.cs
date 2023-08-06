@@ -7,7 +7,7 @@
 using UnityEngine.Purchasing;
 #endif
 
-namespace _Common.Exchange
+namespace EasyIAP_new.Scripts
 {
     public enum ProductType
     {
