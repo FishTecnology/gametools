@@ -7,7 +7,7 @@
   "description": "Easy Handle the monetization in Unity. Mostly for Ads and In-App Purchasing\n\n \n\u25aa Hanlde In-App Purchasing\n\u25aa (Optional) Can validate recipt with game service\n\u25aa Handle most common ads service:UnityAds,Admob,IronSource",
   
   "dependencies": {
-    "com.unity.purchasing": "default"
+    "com.unity.purchasing": "4.9.3"
   }
  
 }
