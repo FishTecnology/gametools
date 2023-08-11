@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 852f0536d4214964860eb69b25261536, type: 3}
   m_Name: IAPData
   m_EditorClassIdentifier: 
-  debug: 0
+  debug: 1
   useReceiptValidation: 0
   usePlaymaker: 0
   useBolt: 0

@@ -1,4 +1,6 @@
-﻿namespace GleyEasyIAP
+﻿using EasyIAP_new.Scripts;
+
+namespace GleyEasyIAP
 {
     using UnityEngine;
     // writes on screen

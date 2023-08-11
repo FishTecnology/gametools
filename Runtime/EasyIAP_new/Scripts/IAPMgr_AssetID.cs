@@ -10,15 +10,12 @@ using UnityEngine.Events;
 #if GleyIAPEnabled
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using System.Linq;
-using _Common.Exchange;
 using _Common.IAP_Replace_AssetID;
 using GleyEasyIAP;
 using Unity.Services.Core;
 using Unity.Services.Core.Environments;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.Purchasing;
 using UnityEngine.Purchasing.Security;
 
@@ -35,8 +32,8 @@ namespace EasyIAP_new.Scripts
         private static IExtensionProvider m_StoreExtensionProvider;
         private List<StoreProcut_ID> shopProducts;
         private ConfigurationBuilder builder;
-        private UnityAction<_Common.Exchange.IAPOperationStatus, string, List<StoreProcut_ID>> OnInitComplete;
-        private UnityAction<_Common.Exchange.IAPOperationStatus, string, StoreProcut_ID> OnCompleteMethod;
+        private UnityAction<IAPOperationStatus, string, List<StoreProcut_ID>> OnInitComplete;
+        private UnityAction<IAPOperationStatus, string, StoreProcut_ID> OnCompleteMethod;
         private UnityAction RestoreDone;
 
 
@@ -65,7 +62,7 @@ namespace EasyIAP_new.Scripts
         /// <param name="InitComplete">callback method, returns a list of all store products, use this method for initializations</param>
 
 #if UNITY_2020_3_OR_NEWER
-        public async void InitializeIAPManager(UnityAction<_Common.Exchange.IAPOperationStatus, string, List<StoreProcut_ID>> InitComplete)
+        public async void InitializeIAPManager(UnityAction<IAPOperationStatus, string, List<StoreProcut_ID>> InitComplete)
         {
 
             var options = new InitializationOptions().SetEnvironmentName("production");
@@ -116,7 +113,7 @@ namespace EasyIAP_new.Scripts
         /// <param name="assetID">An enum member generated from Settings Window</param>
         /// <param name="OnCompleteMethod">callback method that returns the bought product details for initializations</param>
        // public void BuyProduct(string productName, UnityAction<IAPOperationStatus, string, StoreProduct> OnCompleteMethod)
-        public void BuyProduct(int assetID, UnityAction<_Common.Exchange.IAPOperationStatus, string, StoreProcut_ID> OnCompleteMethod)
+        public void BuyProduct(int assetID, UnityAction<IAPOperationStatus, string, StoreProcut_ID> OnCompleteMethod)
         {
             //原本是要用Enum来进行直接映射的，但是Package不能跨脚本访问
             if (debug)
@@ -146,7 +143,7 @@ namespace EasyIAP_new.Scripts
         /// Restore previously bought products (Only required on iOS)
         /// </summary>
         /// <param name="OnCompleteMethod">called when the restore process is done</param>
-        public void RestorePurchases(UnityAction<_Common.Exchange.IAPOperationStatus, string, StoreProcut_ID> OnCompleteMethod)
+        public void RestorePurchases(UnityAction<IAPOperationStatus, string, StoreProcut_ID> OnCompleteMethod)
         {
             if (!IsInitialized())
             {
@@ -199,7 +196,7 @@ namespace EasyIAP_new.Scripts
                 }
                 if(OnCompleteMethod!=null)
                 {
-                    OnCompleteMethod(_Common.Exchange.IAPOperationStatus.Fail, "Not supported on this platform.Current = " + Application.platform, null);
+                    OnCompleteMethod(IAPOperationStatus.Fail, "Not supported on this platform.Current = " + Application.platform, null);
                 }
             }
         }
@@ -210,7 +207,7 @@ namespace EasyIAP_new.Scripts
         /// </summary>
         /// <param name="OnCompleteMethod">called when a product needs to be restored/param>
         /// <param name="RestoreDone">called when restore process is done/param>
-        public void RestorePurchases(UnityAction<_Common.Exchange.IAPOperationStatus, string, StoreProcut_ID> OnCompleteMethod, UnityAction RestoreDone)
+        public void RestorePurchases(UnityAction<IAPOperationStatus, string, StoreProcut_ID> OnCompleteMethod, UnityAction RestoreDone)
         {
             this.RestoreDone = RestoreDone;
             RestorePurchases(OnCompleteMethod);
@@ -222,7 +219,7 @@ namespace EasyIAP_new.Scripts
         /// </summary>
         /// <param name="product"></param>
         /// <returns>Consumable/NonConsumable/Subscription</returns>
-        public _Common.Exchange.ProductType GetProductType(int assetID)
+        public ProductType GetProductType(int assetID)
         {
             if (IsInitialized()) {
                 return shopProducts.Where(sp => sp.assetID == assetID).Select(sp => sp.productType).FirstOrDefault();
@@ -447,7 +444,7 @@ namespace EasyIAP_new.Scripts
 
                     if (OnCompleteMethod != null)
                     {
-                        OnCompleteMethod(_Common.Exchange.IAPOperationStatus.Fail, "Not purchasing product, either is not found or is not available for purchase", null);
+                        OnCompleteMethod(IAPOperationStatus.Fail, "Not purchasing product, either is not found or is not available for purchase", null);
                     }
                 }
             }
@@ -461,7 +458,7 @@ namespace EasyIAP_new.Scripts
 
                 if (OnCompleteMethod != null)
                 {
-                    OnCompleteMethod(_Common.Exchange.IAPOperationStatus.Fail, "Store not initialized.", null);
+                    OnCompleteMethod(IAPOperationStatus.Fail, "Store not initialized.", null);
                 }
             }
         }
@@ -474,7 +471,7 @@ namespace EasyIAP_new.Scripts
         {
             if (IsInitialized())
             {
-                OnInitComplete(_Common.Exchange.IAPOperationStatus.Success, "Already initialized", null);
+                OnInitComplete(IAPOperationStatus.Success, "Already initialized", null);
                 return;
             }
 
@@ -525,7 +522,7 @@ namespace EasyIAP_new.Scripts
                     ScreenWriter.Write(this + product.metadata.localizedTitle + " is available " + product.availableToPurchase);
                 }
 
-                if (shopProducts[i].productType == _Common.Exchange.ProductType.Subscription)
+                if (shopProducts[i].productType == ProductType.Subscription)
                 {
                     if (product != null && product.hasReceipt)
                     {
@@ -541,7 +538,7 @@ namespace EasyIAP_new.Scripts
                     }
                 }
 
-                if (shopProducts[i].productType == _Common.Exchange.ProductType.NonConsumable)
+                if (shopProducts[i].productType == ProductType.NonConsumable)
                 {
                     if (product != null && product.hasReceipt)
                     {
@@ -562,7 +559,7 @@ namespace EasyIAP_new.Scripts
                     shopProducts[i].LocalizedTitle = product.metadata.localizedTitle;
                 }
             }
-            OnInitComplete(_Common.Exchange.IAPOperationStatus.Success, "Success", shopProducts);
+            OnInitComplete(IAPOperationStatus.Success, "Success", shopProducts);
         }
 
     
@@ -576,7 +573,7 @@ namespace EasyIAP_new.Scripts
                 Debug.Log("OnInitializeFailed");
                 ScreenWriter.Write("OnInitializeFailed");
             }
-            OnInitComplete(_Common.Exchange.IAPOperationStatus.Fail, error.ToString(), null);
+            OnInitComplete(IAPOperationStatus.Fail, error.ToString(), null);
         }
 
  
@@ -588,7 +585,7 @@ namespace EasyIAP_new.Scripts
                 // ScreenWriter.Write("OnInitializeFailed");
                 ScreenWriter.Write(error.ToString()+message);
             }
-            OnInitComplete(_Common.Exchange.IAPOperationStatus.Fail, error.ToString(), null);
+            OnInitComplete(IAPOperationStatus.Fail, error.ToString(), null);
         }
 
 
@@ -607,7 +604,7 @@ namespace EasyIAP_new.Scripts
 
             if (OnCompleteMethod != null)
             {
-                OnCompleteMethod(_Common.Exchange.IAPOperationStatus.Fail, product.metadata.localizedTitle + " Failed. Reason: " + reason, null);
+                OnCompleteMethod(IAPOperationStatus.Fail, product.metadata.localizedTitle + " Failed. Reason: " + reason, null);
             }
         }
 
@@ -633,20 +630,20 @@ namespace EasyIAP_new.Scripts
                     bool validPurchase = ReceiptIsValid(shopProducts[i].productName, e.purchasedProduct.receipt, out exception);
                     if (validPurchase)
                     {
-                        if (shopProducts[i].productType == _Common.Exchange.ProductType.Subscription || shopProducts[i].productType == _Common.Exchange.ProductType.NonConsumable)
+                        if (shopProducts[i].productType == ProductType.Subscription || shopProducts[i].productType == ProductType.NonConsumable)
                         {
                             shopProducts[i].Active = true;
                         }
                         if (OnCompleteMethod != null)
                         {
-                            OnCompleteMethod(_Common.Exchange.IAPOperationStatus.Success, "Purchase Successful", shopProducts[i]);
+                            OnCompleteMethod(IAPOperationStatus.Success, "Purchase Successful", shopProducts[i]);
                         }
                     }
                     else
                     {
                         if (OnCompleteMethod != null)
                         {
-                            OnCompleteMethod(_Common.Exchange.IAPOperationStatus.Fail, "Invalid Receipt " + exception.Message + exception.Data, null);
+                            OnCompleteMethod(IAPOperationStatus.Fail, "Invalid Receipt " + exception.Message + exception.Data, null);
                         }
                     }
                     break;
