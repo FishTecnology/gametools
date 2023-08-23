@@ -1,16 +1,20 @@
 ﻿namespace GleyGameServices
 {
+    
+#if UseGooglePlayGamesPlugin
+    using GooglePlayGames;
+#endif
+    
+#if UseGameCenterPlugin
+    using UnityEngine.SocialPlatforms.GameCenter;
+#endif
+    
     using UnityEngine;
     using System.Collections.Generic;
     using UnityEngine.Events;
 
-#if UseGameCenterPlugin
-    using UnityEngine.SocialPlatforms.GameCenter;
-#endif
 
-#if UseGooglePlayGamesPlugin
-    using GooglePlayGames;
-#endif
+
 
     public class AchievementsManager
     {
