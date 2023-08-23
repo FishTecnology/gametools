@@ -15,6 +15,9 @@ namespace GleyGameServices
        // private const string PARENT_FOLDER = "GleyPlugins";
         private const string PARENT_FOLDER = "Runtime";
         private static string rootFolder;
+
+      //  private static string assetsFolder;
+        
         private static string rootWithoutAssets;
 
         private GUIStyle labelStyle;
@@ -36,6 +39,10 @@ namespace GleyGameServices
             if (!LoadRootFolder())
                 return;
 
+            // if (!LoadAssetPluginFolder()) {
+            //     return;
+            // }
+            
             string path = $"{rootFolder}/Scripts/Version.txt";
 
             StreamReader reader = new StreamReader(path);
@@ -48,6 +55,13 @@ namespace GleyGameServices
             window.Show();
         }
 
+        // static bool LoadAssetPluginFolder() {
+        //     assetsFolder = Gley.Common.EditorUtilities.FindFolder("", "");
+        //     // var folders = AssetDatabase.GetSubFolders("Assets");
+        //     var folders = AssetDatabase.GetSubFolders("Packages/com.lilytec.monetization");
+        //     // Debug.Log($"foleder have {folders.Length} folders");
+        // }
+        
         static bool LoadRootFolder()
         {
             rootFolder = Gley.Common.EditorUtilities.FindFolder(FOLDER_NAME, PARENT_FOLDER);
@@ -56,7 +70,8 @@ namespace GleyGameServices
                 Debug.LogError($"Folder Not Found:'{PARENT_FOLDER}/{FOLDER_NAME}'");
                 return false;
             }
-            rootWithoutAssets = rootFolder.Substring(7, rootFolder.Length - 7);
+          //  rootWithoutAssets = rootFolder.Substring(7, rootFolder.Length - 7);
+            rootWithoutAssets = rootFolder.Substring(9, rootFolder.Length - 9);
             return true;
         }
 
@@ -421,6 +436,7 @@ namespace GleyGameServices
         /// </summary>
         public static void CreateAdSettings()
         {
+            Debug.Log("创建GameServicesSettings");
             GameServicesSettings asset = ScriptableObject.CreateInstance<GameServicesSettings>();
             Gley.Common.EditorUtilities.CreateFolder($"{rootFolder}/Resources");
 
@@ -472,6 +488,8 @@ namespace GleyGameServices
         /// </summary>
         private void CreateManifestFile()
         {
+            Debug.Log("root folder  is:"+rootFolder);
+            Debug.Log($"rootWithoutAssets is {rootWithoutAssets}");
             Gley.Common.EditorUtilities.CreateFolder($"{rootFolder}/Plugins/Android/GameServicesManifest.plugin");
 
 
@@ -484,10 +502,13 @@ namespace GleyGameServices
                 "</application>\n" +
                 "</manifest>";
 
-            File.WriteAllText($"{Application.dataPath} /{rootWithoutAssets}/Plugins/Android/GameServicesManifest.plugin/AndroidManifest.xml", text);
+            // Debug.Log($"Application.dataPath:{Application.dataPath}/{rootWithoutAssets}");
+            // File.WriteAllText($"{Application.dataPath}/{rootWithoutAssets}/Plugins/Android/GameServicesManifest.plugin/AndroidManifest.xml", text);
+            File.WriteAllText($"{rootFolder}/Plugins/Android/GameServicesManifest.plugin/AndroidManifest.xml", text);
 
             text = "target=android-16\nandroid.library = true";
-            File.WriteAllText($"{Application.dataPath}/{rootWithoutAssets}/Plugins/Android/GameServicesManifest.plugin/project.properties", text);
+           // File.WriteAllText($"{Application.dataPath}/{rootWithoutAssets}/Plugins/Android/GameServicesManifest.plugin/project.properties", text);
+            File.WriteAllText($"{rootFolder}/Plugins/Android/GameServicesManifest.plugin/project.properties", text);
             AssetDatabase.Refresh();
 
             // disable Google plugin
@@ -520,7 +541,8 @@ namespace GleyGameServices
                 text += localAchievements[i].name + ",\n";
             }
             text += "}";
-            File.WriteAllText($"{Application.dataPath}/{rootWithoutAssets}/Scripts/AchievementNames.cs", text);
+           // File.WriteAllText($"{Application.dataPath}/{rootWithoutAssets}/Scripts/AchievementNames.cs", text);
+           File.WriteAllText($"{rootFolder}/Scripts/AchievementNames.cs", text);
 
             text =
             "public enum LeaderboardNames\n" +
@@ -530,7 +552,8 @@ namespace GleyGameServices
                 text += localLeaderboards[i].name + ",\n";
             }
             text += "}";
-            File.WriteAllText($"{Application.dataPath}/{rootWithoutAssets}/Scripts/LeaderboardNames.cs", text);
+          //  File.WriteAllText($"{Application.dataPath}/{rootWithoutAssets}/Scripts/LeaderboardNames.cs", text);
+            File.WriteAllText($"{rootFolder}/Scripts/LeaderboardNames.cs", text);
 
             AssetDatabase.Refresh();
         }

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4af6f08b732e00140ab2362ae378e2ec, type: 3}
   m_Name: GameServicesData
   m_EditorClassIdentifier: 
-  useForAndroid: 0
+  useForAndroid: 1
   useForIos: 0
   usePlaymaker: 0
   googleAppId: 
