@@ -488,9 +488,11 @@ namespace GleyGameServices
         /// </summary>
         private void CreateManifestFile()
         {
-            Debug.Log("root folder  is:"+rootFolder);
-            Debug.Log($"rootWithoutAssets is {rootWithoutAssets}");
+            // Debug.Log("root folder  is:"+rootFolder);
+            // Debug.Log($"rootWithoutAssets is {rootWithoutAssets}");
+            
             Gley.Common.EditorUtilities.CreateFolder($"{rootFolder}/Plugins/Android/GameServicesManifest.plugin");
+            //Gley.Common.EditorUtilities.CreateFolder($"Assets/Plugins/Android/GameServicesManifest.plugin");
 
 
             string text = "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n" +
@@ -503,26 +505,36 @@ namespace GleyGameServices
                 "</manifest>";
 
             // Debug.Log($"Application.dataPath:{Application.dataPath}/{rootWithoutAssets}");
-            // File.WriteAllText($"{Application.dataPath}/{rootWithoutAssets}/Plugins/Android/GameServicesManifest.plugin/AndroidManifest.xml", text);
-            File.WriteAllText($"{rootFolder}/Plugins/Android/GameServicesManifest.plugin/AndroidManifest.xml", text);
+//          File.WriteAllText($"{Application.dataPath}/{rootWithoutAssets}/Plugins/Android/GameServicesManifest.plugin/AndroidManifest.xml", text);
+        File.WriteAllText($"{rootFolder}/Plugins/Android/GameServicesManifest.plugin/AndroidManifest.xml", text);
+            //File.WriteAllText($"Assets/Plugins/Android/GameServicesManifest.plugin/AndroidManifest.xml", text);
 
             text = "target=android-16\nandroid.library = true";
-           // File.WriteAllText($"{Application.dataPath}/{rootWithoutAssets}/Plugins/Android/GameServicesManifest.plugin/project.properties", text);
-            File.WriteAllText($"{rootFolder}/Plugins/Android/GameServicesManifest.plugin/project.properties", text);
+         //  File.WriteAllText($"{Application.dataPath}/{rootWithoutAssets}/Plugins/Android/GameServicesManifest.plugin/project.properties", text);
+         File.WriteAllText($"{rootFolder}/Plugins/Android/GameServicesManifest.plugin/project.properties", text);
+            //File.WriteAllText($"Assets/Plugins/Android/GameServicesManifest.plugin/project.properties", text);
             AssetDatabase.Refresh();
 
             // disable Google plugin
             if (useForAndroid)
             {
                 ((PluginImporter)PluginImporter.GetAtPath($"{rootFolder}/Plugins/Android/GameServicesManifest.plugin")).SetCompatibleWithAnyPlatform(false);
+               // ((PluginImporter)PluginImporter.GetAtPath($"Assets/Plugins/Android/GameServicesManifest.plugin")).SetCompatibleWithAnyPlatform(false);
                 ((PluginImporter)PluginImporter.GetAtPath($"{rootFolder}/Plugins/Android/GameServicesManifest.plugin")).SetCompatibleWithPlatform(BuildTarget.Android, true);
-                //((PluginImporter)PluginImporter.GetAtPath("Assets/GooglePlayGames/Plugins/Android/GooglePlayGamesManifest.androidlib")).SetCompatibleWithAnyPlatform(false);
+               // ((PluginImporter)PluginImporter.GetAtPath($"Assets/Plugins/Android/GameServicesManifest.plugin")).SetCompatibleWithPlatform(BuildTarget.Android, true);
+                
+               // ((PluginImporter)PluginImporter.GetAtPath("Assets/GooglePlayGames/Plugins/Android/GooglePlayGamesManifest.androidlib")).SetCompatibleWithAnyPlatform(false);
                 //((PluginImporter)PluginImporter.GetAtPath("Assets/GooglePlayGames/Plugins/Android/GooglePlayGamesManifest.androidlib")).SetCompatibleWithPlatform(BuildTarget.Android, false);
+                
+                ((PluginImporter)PluginImporter.GetAtPath("Assets/Plugins/Android/GooglePlayGamesManifest.androidlib")).SetCompatibleWithAnyPlatform(false);
+                ((PluginImporter)PluginImporter.GetAtPath("Assets/Plugins/Android/GooglePlayGamesManifest.androidlib")).SetCompatibleWithPlatform(BuildTarget.Android, false);
             }
             else
             {
-                ((PluginImporter)PluginImporter.GetAtPath($"{rootFolder}/Plugins/Android/GameServicesManifest.plugin")).SetCompatibleWithAnyPlatform(false);
-                ((PluginImporter)PluginImporter.GetAtPath($"{rootFolder}/Plugins/Android/GameServicesManifest.plugin")).SetCompatibleWithPlatform(BuildTarget.Android, false);
+               ((PluginImporter)PluginImporter.GetAtPath($"{rootFolder}/Plugins/Android/GameServicesManifest.plugin")).SetCompatibleWithAnyPlatform(false);
+               // ((PluginImporter)PluginImporter.GetAtPath($"Assets/Plugins/Android/GameServicesManifest.plugin")).SetCompatibleWithAnyPlatform(false);
+               ((PluginImporter)PluginImporter.GetAtPath($"{rootFolder}/Plugins/Android/GameServicesManifest.plugin")).SetCompatibleWithPlatform(BuildTarget.Android, false);
+                //((PluginImporter)PluginImporter.GetAtPath($"Assets/Plugins/Android/GameServicesManifest.plugin")).SetCompatibleWithPlatform(BuildTarget.Android, false);
             }
             AssetDatabase.Refresh();
         }

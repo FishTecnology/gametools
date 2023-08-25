@@ -94,11 +94,17 @@
                 }
 
 
-                RequestConfiguration.Builder requestConfiguration = new RequestConfiguration.Builder();
-                requestConfiguration.SetTagForChildDirectedTreatment(tagFororChildren);
-                requestConfiguration.SetMaxAdContentRating(contentRating);
-                requestConfiguration.SetTagForUnderAgeOfConsent(tagForUnderAge);
-                MobileAds.SetRequestConfiguration(requestConfiguration.build());
+               // RequestConfiguration.Builder requestConfiguration = new RequestConfiguration.Builder();
+               // requestConfiguration.SetTagForChildDirectedTreatment(tagFororChildren);
+               //  requestConfiguration.SetMaxAdContentRating(contentRating);
+               //  requestConfiguration.SetTagForUnderAgeOfConsent(tagForUnderAge);
+             //  MobileAds.SetRequestConfiguration(requestConfiguration.build());  
+                RequestConfiguration requestConfiguration = new RequestConfiguration {
+                    TagForChildDirectedTreatment = (tagFororChildren),
+                    MaxAdContentRating = (contentRating),
+                    TagForUnderAgeOfConsent = (tagForUnderAge)
+                };
+                MobileAds.SetRequestConfiguration(requestConfiguration);
 
                 MobileAds.SetiOSAppPauseOnBackground(true);
 
@@ -201,11 +207,15 @@
 
         AdRequest CreateRequest()
         {
-            AdRequest.Builder request = new AdRequest.Builder();
-            request.AddExtra("npa", consent);
-            request.AddExtra("is_designed_for_families", designedForFamilies);
-            request.AddExtra("rdp", ccpaConsent);
-            return request.Build();
+            // AdRequest.Builder request = new AdRequest.Builder();
+            // request.AddExtra("npa", consent);
+            // request.AddExtra("is_designed_for_families", designedForFamilies);
+            // request.AddExtra("rdp", ccpaConsent);   
+            AdRequest request=new AdRequest();
+            request.Extras.Add("npa",consent);
+            request.Extras.Add("is_designed_for_families", designedForFamilies);
+            request.Extras.Add("rdp", ccpaConsent);
+            return request;
         }
 
 
@@ -607,7 +617,8 @@
             }
 
             // create our request used to load the ad.
-            var adRequest = new AdRequest.Builder().Build();
+          // var adRequest = new AdRequest.Builder().Build();
+            var adRequest = new AdRequest();
 
             // send the request to load the ad.
             RewardedAd.Load(rewardedVideoId, adRequest, LoadRewardedVideoCallback);

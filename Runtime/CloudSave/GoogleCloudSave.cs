@@ -98,9 +98,14 @@ public class GoogleCloudSave{
        SavedGameMetadataUpdate update = new SavedGameMetadataUpdate.Builder()
           .WithUpdatedDescription("last save:" + DateTime.Now.ToString(CultureInfo.InvariantCulture)).Build();//还可以附带png，游戏时间等进行Build
        //还可以 With一些其他东西....
+#if UNITY_ANDROID
+var platform =  ( PlayGamesPlatform) Social.Active;
+#endif
+      // var platform = Social.Active;
        
-       var platform = (PlayGamesPlatform) Social.Active;
+#if UNITY_ANDROID
        platform.SavedGame.CommitUpdate(meta,update,data,SaveCallback);//上传数据，必须要有callback，不然上传时没电之类的根本无法预知
+#endif
       }
       else {
          OnSave?.Invoke(status);//不成功的时候也会触发，只是status不会是Success了
@@ -120,8 +125,13 @@ public class GoogleCloudSave{
 
    private void OnLoadResponse(SavedGameRequestStatus status, ISavedGameMetadata meta) {
       if (status==SavedGameRequestStatus.Success) {
-         var platform = (PlayGamesPlatform) Social.Active;
-         platform.SavedGame.ReadBinaryData(meta,LoadCallback);
+#if UNITY_ANDROID
+var platform =  ( PlayGamesPlatform) Social.Active;
+#endif
+       //  var platform = Social.Active;
+#if UNITY_ANDROID
+    platform.SavedGame.ReadBinaryData(meta,LoadCallback);
+#endif
       }
       else {
          OnLoad?.Invoke(status);
@@ -164,9 +174,13 @@ public class GoogleCloudSave{
       if (e!=PlayServiceError.None) {
          error?.Invoke(e);
       }
-
-      var platform = (PlayGamesPlatform)Social.Active;
-      platform.SavedGame.OpenWithAutomaticConflictResolution(cloudFileName,dataSource,conflictResolutionStrategy,openCloudCallback);
+#if UNITY_ANDROID
+var platform =  ( PlayGamesPlatform) Social.Active;
+#endif
+     // var platform = Social.Active;
+#if UNITY_ANDROID
+    platform.SavedGame.OpenWithAutomaticConflictResolution(cloudFileName,dataSource,conflictResolutionStrategy,openCloudCallback);
+#endif
    }
    
 }

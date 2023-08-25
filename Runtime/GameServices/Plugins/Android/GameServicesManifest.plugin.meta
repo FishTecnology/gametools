@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 3236f1497e5544c57a436db36ed663c4
+guid: 19cb618d108ff4e34bb34b4bbeb56e75
 PluginImporter:
   externalObjects: {}
   serializedVersion: 2
@@ -12,14 +12,9 @@ PluginImporter:
   validateReferences: 1
   platformData:
   - first:
-      Android: Android
-    second:
-      enabled: 1
-      settings: {}
-  - first:
       Any: 
     second:
-      enabled: 0
+      enabled: 1
       settings: {}
   - first:
       Editor: Editor

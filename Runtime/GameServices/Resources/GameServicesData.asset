@@ -15,8 +15,15 @@ MonoBehaviour:
   useForAndroid: 1
   useForIos: 0
   usePlaymaker: 0
-  googleAppId: 
-  allGameAchievements: []
-  allGameLeaderboards: []
+  googleAppId: 1053663065076
+  allGameAchievements:
+  - name: A1
+    idGoogle: CgkI9OfZmdUeEAIQAQ
+    idIos: 
+    achivementComplete: 0
+  allGameLeaderboards:
+  - name: L1
+    idGoogle: CgkI9OfZmdUeEAIQAg
+    idIos: 
   useGameFlow: 0
   useBolt: 0
