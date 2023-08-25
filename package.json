@@ -8,6 +8,12 @@
   
   "dependencies": {
     "com.unity.purchasing": "4.9.3"
-  }
- 
+  },
+  "samples": [
+    {
+      "displayName": "Customization Samples",
+      "description": "This sample demonstrates how to implement all service.",
+      "path": "Samples"
+    }
+  ]
 }
