@@ -1,4 +1,4 @@
-﻿using GooglePlayGames.BasicApi;
+﻿
 
 namespace GleyGameServices
 {
@@ -6,6 +6,7 @@ namespace GleyGameServices
     using UnityEngine.Events;
 
 #if UseGooglePlayGamesPlugin
+    using GooglePlayGames.BasicApi;
     using GooglePlayGames;
     using System;
 #endif
