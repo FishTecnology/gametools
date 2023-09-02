@@ -1,6 +1,7 @@
 ﻿
 using System.IO;
 using CommonHandler;
+using Editor.Common;
 using Editor.Common.GameService;
 using GleyCrossPromo;
 using UnityEditor;
@@ -43,7 +44,7 @@ namespace Editor.CrossPromo
             window.Show();
         }
 
-        static bool LoadRootFolder()
+       static  bool LoadRootFolder()
         {
             rootFolder = EditorUtilities.FindFolder(FOLDER_NAME, PARENT_FOLDER);
             if (rootFolder == null)

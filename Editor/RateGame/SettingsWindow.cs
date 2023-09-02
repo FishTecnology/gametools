@@ -1,5 +1,6 @@
 ﻿using System.IO;
 using CommonHandler;
+using Editor.Common;
 using Editor.Common.GameService;
 using GleyRateGame;
 using UnityEditor;
@@ -36,7 +37,7 @@ namespace Editor.RateGame
 
 
         [MenuItem(EditorPath. RATE_MENU, false, 80)]
-        private static void Init()
+        private  void Init()
         {
             if (!LoadRootFolder())
                 return;
@@ -52,7 +53,7 @@ namespace Editor.RateGame
             window.Show();
         }
 
-        static bool LoadRootFolder()
+         bool LoadRootFolder()
         {
             rootFolder = EditorUtilities.FindFolder(FOLDER_NAME, PARENT_FOLDER);
             if (rootFolder == null)
