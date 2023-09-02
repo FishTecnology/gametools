@@ -1,14 +1,15 @@
-﻿using CommonHandler;
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Text.RegularExpressions;
+using CommonHandler;
+using Editor.Common.GameService;
+using GleyGameServices;
+using UnityEditor;
+using UnityEngine;
 
-namespace GleyGameServices
+namespace Editor.GameService
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Text.RegularExpressions;
-    using UnityEditor;
-    using UnityEngine;
-
     public class GameServicesSettingsWindow : EditorWindow
     {
         private const string FOLDER_NAME = "GameServices";
@@ -46,7 +47,7 @@ namespace GleyGameServices
             string path = $"{rootFolder}/Scripts/Version.txt";
 
             StreamReader reader = new StreamReader(path);
-            string longVersion = JsonUtility.FromJson<Gley.Common.AssetVersion>(reader.ReadToEnd()).longVersion;
+            string longVersion = JsonUtility.FromJson<AssetVersion>(reader.ReadToEnd()).longVersion;
 
             // Get existing open window or if none, make a new one:
             GameServicesSettingsWindow window = (GameServicesSettingsWindow)GetWindow(typeof(GameServicesSettingsWindow));
@@ -64,7 +65,7 @@ namespace GleyGameServices
         
         static bool LoadRootFolder()
         {
-            rootFolder = Gley.Common.EditorUtilities.FindFolder(FOLDER_NAME, PARENT_FOLDER);
+            rootFolder = EditorUtilities.FindFolder(FOLDER_NAME, PARENT_FOLDER);
             if (rootFolder == null)
             {
                 Debug.LogError($"Folder Not Found:'{PARENT_FOLDER}/{FOLDER_NAME}'");
@@ -189,7 +190,7 @@ namespace GleyGameServices
                 gameServicesSettings.allGameLeaderboards.Add(localLeaderboards[i]);
             }
 
-            CreateManifestFile();
+           // CreateManifestFile();
             CreateEnumFiles();
             EditorUtility.SetDirty(gameServicesSettings);
         }
@@ -438,7 +439,7 @@ namespace GleyGameServices
         {
             Debug.Log("创建GameServicesSettings");
             GameServicesSettings asset = ScriptableObject.CreateInstance<GameServicesSettings>();
-            Gley.Common.EditorUtilities.CreateFolder($"{rootFolder}/Resources");
+            EditorUtilities.CreateFolder($"{rootFolder}/Resources");
 
             AssetDatabase.CreateAsset(asset, $"{rootFolder}/Resources/GameServicesData.asset");
             AssetDatabase.SaveAssets();
@@ -491,7 +492,7 @@ namespace GleyGameServices
             // Debug.Log("root folder  is:"+rootFolder);
             // Debug.Log($"rootWithoutAssets is {rootWithoutAssets}");
             
-            Gley.Common.EditorUtilities.CreateFolder($"{rootFolder}/Plugins/Android/GameServicesManifest.plugin");
+            EditorUtilities.CreateFolder($"{rootFolder}/Plugins/Android/GameServicesManifest.plugin");
             //Gley.Common.EditorUtilities.CreateFolder($"Assets/Plugins/Android/GameServicesManifest.plugin");
 
 

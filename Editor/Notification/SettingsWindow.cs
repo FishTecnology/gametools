@@ -1,8 +1,10 @@
 ﻿using System.IO;
 using CommonHandler;
+using Editor.Common.GameService;
 using GleyPushNotifications;
 using UnityEditor;
 using UnityEngine;
+using Constants = Editor.Common.GameService.Constants;
 
 namespace Editor.Notification
 {
@@ -35,7 +37,7 @@ namespace Editor.Notification
             string path = $"{rootFolder}/Scripts/Version.txt";
 
             StreamReader reader = new StreamReader(path);
-            string longVersion = JsonUtility.FromJson<Gley.Common.AssetVersion>(reader.ReadToEnd()).longVersion;
+            string longVersion = JsonUtility.FromJson<AssetVersion>(reader.ReadToEnd()).longVersion;
 
             SettingsWindow window = (SettingsWindow)GetWindow(typeof(SettingsWindow));
             window.titleContent = new GUIContent("Notifications - v." + longVersion);
@@ -46,7 +48,7 @@ namespace Editor.Notification
 
         static bool LoadRootFolder()
         {
-            rootFolder = Gley.Common.EditorUtilities.FindFolder(FOLDER_NAME, PARENT_FOLDER);
+            rootFolder = EditorUtilities.FindFolder(FOLDER_NAME, PARENT_FOLDER);
             if (rootFolder == null)
             {
                 Debug.LogError($"Folder Not Found:'{PARENT_FOLDER}/{FOLDER_NAME}'");
@@ -80,19 +82,19 @@ namespace Editor.Notification
             SetPreprocessorDirectives();
             if (useForAndroid)
             {
-                Gley.Common.PreprocessorDirective.AddToPlatform(Gley.Common.Constants.EnableNotificationsAndroid, false, BuildTargetGroup.Android);
+                PreprocessorDirective.AddToPlatform(Constants.EnableNotificationsAndroid, false, BuildTargetGroup.Android);
             }
             else
             {
-                Gley.Common.PreprocessorDirective.AddToPlatform(Gley.Common.Constants.EnableNotificationsAndroid, true, BuildTargetGroup.Android);
+                PreprocessorDirective.AddToPlatform(Constants.EnableNotificationsAndroid, true, BuildTargetGroup.Android);
             }
             if (useForIos)
             {
-                Gley.Common.PreprocessorDirective.AddToPlatform(Gley.Common.Constants.EnableNotificationsIos, false, BuildTargetGroup.iOS);
+                PreprocessorDirective.AddToPlatform(Constants.EnableNotificationsIos, false, BuildTargetGroup.iOS);
             }
             else
             {
-                Gley.Common.PreprocessorDirective.AddToPlatform(Gley.Common.Constants.EnableNotificationsIos, true, BuildTargetGroup.iOS);
+                PreprocessorDirective.AddToPlatform(Constants.EnableNotificationsIos, true, BuildTargetGroup.iOS);
             }
 
             notificationSettongs.useForAndroid = useForAndroid;
@@ -125,7 +127,7 @@ namespace Editor.Notification
             EditorGUILayout.LabelField(info);
             if (GUILayout.Button("Install Mobile Notifications by Unity"))
             {
-                Gley.Common.ImportRequiredPackages.ImportPackage("com.unity.mobile.notifications", CompleteMethod);
+                ImportRequiredPackages.ImportPackage("com.unity.mobile.notifications", CompleteMethod);
             }
             EditorGUILayout.Space();
             EditorGUILayout.LabelField(additionalSettings);
@@ -152,42 +154,42 @@ namespace Editor.Notification
         {
             if (usePlaymaker)
             {
-                Gley.Common.PreprocessorDirective.AddToPlatform(Constants.USE_PLAYMAKER_SUPPORT, false, BuildTargetGroup.Android);
-                Gley.Common.PreprocessorDirective.AddToPlatform(Constants.USE_PLAYMAKER_SUPPORT, false, BuildTargetGroup.iOS);
+                PreprocessorDirective.AddToPlatform(Constants.USE_PLAYMAKER_SUPPORT, false, BuildTargetGroup.Android);
+                PreprocessorDirective.AddToPlatform(Constants.USE_PLAYMAKER_SUPPORT, false, BuildTargetGroup.iOS);
             }
             else
             {
-                Gley.Common.PreprocessorDirective.AddToPlatform(Constants.USE_PLAYMAKER_SUPPORT, true, BuildTargetGroup.Android);
-                Gley.Common.PreprocessorDirective.AddToPlatform(Constants.USE_PLAYMAKER_SUPPORT, true, BuildTargetGroup.iOS);
+                PreprocessorDirective.AddToPlatform(Constants.USE_PLAYMAKER_SUPPORT, true, BuildTargetGroup.Android);
+                PreprocessorDirective.AddToPlatform(Constants.USE_PLAYMAKER_SUPPORT, true, BuildTargetGroup.iOS);
             }
 
             if (useBolt)
             {
-                Gley.Common.PreprocessorDirective.AddToPlatform(Constants.USE_BOLT_SUPPORT, false, BuildTargetGroup.Android);
-                Gley.Common.PreprocessorDirective.AddToPlatform(Constants.USE_BOLT_SUPPORT, false, BuildTargetGroup.iOS);
+                PreprocessorDirective.AddToPlatform(Constants.USE_BOLT_SUPPORT, false, BuildTargetGroup.Android);
+                PreprocessorDirective.AddToPlatform(Constants.USE_BOLT_SUPPORT, false, BuildTargetGroup.iOS);
             }
             else
             {
-                Gley.Common.PreprocessorDirective.AddToPlatform(Constants.USE_BOLT_SUPPORT, true, BuildTargetGroup.Android);
-                Gley.Common.PreprocessorDirective.AddToPlatform(Constants.USE_BOLT_SUPPORT, true, BuildTargetGroup.iOS);
+                PreprocessorDirective.AddToPlatform(Constants.USE_BOLT_SUPPORT, true, BuildTargetGroup.Android);
+                PreprocessorDirective.AddToPlatform(Constants.USE_BOLT_SUPPORT, true, BuildTargetGroup.iOS);
             }
 
             if (useGameflow)
             {
-                Gley.Common.PreprocessorDirective.AddToPlatform(Constants.USE_GAMEFLOW_SUPPORT, false, BuildTargetGroup.Android);
-                Gley.Common.PreprocessorDirective.AddToPlatform(Constants.USE_GAMEFLOW_SUPPORT, false, BuildTargetGroup.iOS);
+                PreprocessorDirective.AddToPlatform(Constants.USE_GAMEFLOW_SUPPORT, false, BuildTargetGroup.Android);
+                PreprocessorDirective.AddToPlatform(Constants.USE_GAMEFLOW_SUPPORT, false, BuildTargetGroup.iOS);
             }
             else
             {
-                Gley.Common.PreprocessorDirective.AddToPlatform(Constants.USE_GAMEFLOW_SUPPORT, true, BuildTargetGroup.Android);
-                Gley.Common.PreprocessorDirective.AddToPlatform(Constants.USE_GAMEFLOW_SUPPORT, true, BuildTargetGroup.iOS);
+                PreprocessorDirective.AddToPlatform(Constants.USE_GAMEFLOW_SUPPORT, true, BuildTargetGroup.Android);
+                PreprocessorDirective.AddToPlatform(Constants.USE_GAMEFLOW_SUPPORT, true, BuildTargetGroup.iOS);
             }
         }
 
         private void CreateNotificationSettings()
         {
             NotificationSettings asset = CreateInstance<NotificationSettings>();
-            Gley.Common.EditorUtilities.CreateFolder($"{rootFolder}/Resources");
+            EditorUtilities.CreateFolder($"{rootFolder}/Resources");
 
             AssetDatabase.CreateAsset(asset, $"{rootFolder}/Resources/NotificationSettingsData.asset");
             AssetDatabase.SaveAssets();

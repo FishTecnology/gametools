@@ -1,4 +1,5 @@
 ﻿using CommonHandler;
+using Editor.Common.GameService;
 
 namespace GleyMobileAds
 {
@@ -72,7 +73,7 @@ namespace GleyMobileAds
             Debug.Log(rootFolder);
             
             StreamReader reader = new StreamReader(path);
-            string longVersion = JsonUtility.FromJson<Gley.Common.AssetVersion>(reader.ReadToEnd()).longVersion;
+            string longVersion = JsonUtility.FromJson<AssetVersion>(reader.ReadToEnd()).longVersion;
 
             SettingsWindow window = (SettingsWindow)GetWindow(typeof(SettingsWindow));
             window.titleContent = new GUIContent("Mobile Ads - v." + longVersion);
@@ -83,7 +84,7 @@ namespace GleyMobileAds
 
         static bool LoadRootFolder()
         {
-            rootFolder = Gley.Common.EditorUtilities.FindFolder(FOLDER_NAME, PARENT_FOLDER);
+            rootFolder = EditorUtilities.FindFolder(FOLDER_NAME, PARENT_FOLDER);
             if (rootFolder == null)
             {
                 Debug.LogError($"Folder Not Found:'{PARENT_FOLDER}/{FOLDER_NAME}'");
@@ -475,8 +476,8 @@ namespace GleyMobileAds
                // AssetDatabase.ImportPackage(Application.dataPath + "/GleyPlugins/Ads/Patches/AdmobPatch.unitypackage", false);
                 AssetDatabase.ImportPackage(rootFolder + "/Patches/AdmobPatch.unitypackage", false);
             }
-            AddPreprocessorDirective(Gley.Common.Constants.USE_ADMOB_PATCH, false, BuildTargetGroup.Android);
-            AddPreprocessorDirective(Gley.Common.Constants.USE_ADMOB_PATCH, false, BuildTargetGroup.iOS);
+            AddPreprocessorDirective(global::Editor.Common.GameService.Constants.USE_ADMOB_PATCH, false, BuildTargetGroup.Android);
+            AddPreprocessorDirective(global::Editor.Common.GameService.Constants.USE_ADMOB_PATCH, false, BuildTargetGroup.iOS);
 
         }
 
@@ -595,7 +596,7 @@ namespace GleyMobileAds
             //AdColony
             if (advertiserSettings.Find(cond => cond.advertiser == SupportedAdvertisers.AdColony) == null)
             {
-                AdvertiserSettings advertiser = new AdvertiserSettings(SupportedAdvertisers.AdColony, "https://github.com/AdColony/", Gley.Common.Constants.USE_ADCOLONY);
+                AdvertiserSettings advertiser = new AdvertiserSettings(SupportedAdvertisers.AdColony, "https://github.com/AdColony/", global::Editor.Common.GameService.Constants.USE_ADCOLONY);
                 advertiser.platformSettings = new List<PlatformSettings>
                 {
                     new PlatformSettings(SupportedPlatforms.Android,new AdvertiserId("App ID"),new AdvertiserId("Banner Zone ID"),new AdvertiserId("Interstitial Zone ID"),new AdvertiserId("Rewarded Zone ID"),true,true,true),
@@ -619,7 +620,7 @@ namespace GleyMobileAds
             //Admob
             if (advertiserSettings.Find(cond => cond.advertiser == SupportedAdvertisers.Admob) == null)
             {
-                AdvertiserSettings advertiser = new AdvertiserSettings(SupportedAdvertisers.Admob, "https://github.com/googleads/googleads-mobile-unity/releases", Gley.Common.Constants.USE_ADMOB);
+                AdvertiserSettings advertiser = new AdvertiserSettings(SupportedAdvertisers.Admob, "https://github.com/googleads/googleads-mobile-unity/releases", global::Editor.Common.GameService.Constants.USE_ADMOB);
                 advertiser.platformSettings = new List<PlatformSettings>
                 {
                     new PlatformSettings(SupportedPlatforms.Android,new AdvertiserId("App ID"),new AdvertiserId("Banner ID"),new AdvertiserId("Interstitial ID"),new AdvertiserId("Rewarded Video ID"),true,true,true),
@@ -642,7 +643,7 @@ namespace GleyMobileAds
             //Chartboost
             if (advertiserSettings.Find(cond => cond.advertiser == SupportedAdvertisers.Chartboost) == null)
             {
-                AdvertiserSettings advertiser = new AdvertiserSettings(SupportedAdvertisers.Chartboost, "https://answers.chartboost.com/en-us/articles/download", Gley.Common.Constants.USE_CHARTBOOST);
+                AdvertiserSettings advertiser = new AdvertiserSettings(SupportedAdvertisers.Chartboost, "https://answers.chartboost.com/en-us/articles/download", global::Editor.Common.GameService.Constants.USE_CHARTBOOST);
                 advertiser.platformSettings = new List<PlatformSettings>
                 {
                     new PlatformSettings(SupportedPlatforms.Android,new AdvertiserId("App ID"),new AdvertiserId(),new AdvertiserId("App Signature"),new AdvertiserId(),false,true,true),
@@ -653,7 +654,7 @@ namespace GleyMobileAds
             //Heyzap
             if (advertiserSettings.Find(cond => cond.advertiser == SupportedAdvertisers.Heyzap) == null)
             {
-                AdvertiserSettings advertiser = new AdvertiserSettings(SupportedAdvertisers.Heyzap, "https://developers.heyzap.com/docs/unity_sdk_setup_and_requirements", Gley.Common.Constants.USE_HEYZAP);
+                AdvertiserSettings advertiser = new AdvertiserSettings(SupportedAdvertisers.Heyzap, "https://developers.heyzap.com/docs/unity_sdk_setup_and_requirements", global::Editor.Common.GameService.Constants.USE_HEYZAP);
                 advertiser.platformSettings = new List<PlatformSettings>
                 {
                     new PlatformSettings(SupportedPlatforms.Android,new AdvertiserId("Publisher ID"),new AdvertiserId(),new AdvertiserId(),new AdvertiserId(),true,true,true),
@@ -664,7 +665,7 @@ namespace GleyMobileAds
             //UnityAds
             if (advertiserSettings.Find(cond => cond.advertiser == SupportedAdvertisers.Unity) == null)
             {
-                AdvertiserSettings advertiser = new AdvertiserSettings(SupportedAdvertisers.Unity, "https://assetstore.unity.com/packages/add-ons/services/unity-monetization-66123", Gley.Common.Constants.USE_UNITYADS);
+                AdvertiserSettings advertiser = new AdvertiserSettings(SupportedAdvertisers.Unity, "https://assetstore.unity.com/packages/add-ons/services/unity-monetization-66123", global::Editor.Common.GameService.Constants.USE_UNITYADS);
                 advertiser.platformSettings = new List<PlatformSettings>
                 {
                     new PlatformSettings(SupportedPlatforms.Android,new AdvertiserId("Game ID"),new AdvertiserId("Placement ID Banner"),new AdvertiserId("Placement ID Interstitial"),new AdvertiserId("Placement ID Rewarded"),true,true,true),
@@ -688,7 +689,7 @@ namespace GleyMobileAds
             //Vungle
             if (advertiserSettings.Find(cond => cond.advertiser == SupportedAdvertisers.Vungle) == null)
             {
-                AdvertiserSettings advertiser = new AdvertiserSettings(SupportedAdvertisers.Vungle, "https://publisher.vungle.com/sdk/plugins/unity", Gley.Common.Constants.USE_VUNGLE);
+                AdvertiserSettings advertiser = new AdvertiserSettings(SupportedAdvertisers.Vungle, "https://publisher.vungle.com/sdk/plugins/unity", global::Editor.Common.GameService.Constants.USE_VUNGLE);
                 advertiser.platformSettings = new List<PlatformSettings>
                 {
                     new PlatformSettings(SupportedPlatforms.Android,new AdvertiserId("App ID"),new AdvertiserId(),new AdvertiserId("Interstitial Placement ID"),new AdvertiserId("Rewarded Placement ID"),false,true,true),
@@ -714,7 +715,7 @@ namespace GleyMobileAds
             //AppLovin
             if (advertiserSettings.Find(cond => cond.advertiser == SupportedAdvertisers.AppLovin) == null)
             {
-                AdvertiserSettings advertiser = new AdvertiserSettings(SupportedAdvertisers.AppLovin, "https://dash.applovin.com/documentation/mediation/unity/getting-started/integration", Gley.Common.Constants.USE_APPLOVIN);
+                AdvertiserSettings advertiser = new AdvertiserSettings(SupportedAdvertisers.AppLovin, "https://dash.applovin.com/documentation/mediation/unity/getting-started/integration", global::Editor.Common.GameService.Constants.USE_APPLOVIN);
                 advertiser.platformSettings = new List<PlatformSettings>
                 {
                     new PlatformSettings(SupportedPlatforms.Android,new AdvertiserId("SDK key"),new AdvertiserId("Banner ID"),new AdvertiserId("Interstitial ID"),new AdvertiserId("Rewarded Video ID"),true,true,true),
@@ -776,7 +777,7 @@ namespace GleyMobileAds
             //Facebook
             if (advertiserSettings.Find(cond => cond.advertiser == SupportedAdvertisers.Facebook) == null)
             {
-                AdvertiserSettings advertiser = new AdvertiserSettings(SupportedAdvertisers.Facebook, "https://developers.facebook.com/docs/audience-network/setting-up/platform-steup/unity/add-sdk", Gley.Common.Constants.USE_FACEBOOKADS);
+                AdvertiserSettings advertiser = new AdvertiserSettings(SupportedAdvertisers.Facebook, "https://developers.facebook.com/docs/audience-network/setting-up/platform-steup/unity/add-sdk", global::Editor.Common.GameService.Constants.USE_FACEBOOKADS);
                 advertiser.platformSettings = new List<PlatformSettings>
                 {
                     new PlatformSettings(SupportedPlatforms.Android,new AdvertiserId(),new AdvertiserId("Banner Placement ID"),new AdvertiserId("Interstitial Placement ID"),new AdvertiserId("Rewarded Placement ID"),true,true,true),
@@ -788,7 +789,7 @@ namespace GleyMobileAds
             //MoPub
             if (advertiserSettings.Find(cond => cond.advertiser == SupportedAdvertisers.MoPub) == null)
             {
-                AdvertiserSettings advertiser = new AdvertiserSettings(SupportedAdvertisers.MoPub, "https://github.com/mopub/mopub-unity-sdk", Gley.Common.Constants.USE_MOPUB);
+                AdvertiserSettings advertiser = new AdvertiserSettings(SupportedAdvertisers.MoPub, "https://github.com/mopub/mopub-unity-sdk", global::Editor.Common.GameService.Constants.USE_MOPUB);
                 advertiser.platformSettings = new List<PlatformSettings>
                 {
                     new PlatformSettings(SupportedPlatforms.Android,new AdvertiserId(),new AdvertiserId("Banner Placement ID"),new AdvertiserId("Interstitial Placement ID"),new AdvertiserId("Rewarded Placement ID"),true,true,true),
@@ -800,7 +801,7 @@ namespace GleyMobileAds
             //ironSource
             if (advertiserSettings.Find(cond => cond.advertiser == SupportedAdvertisers.IronSource) == null)
             {
-                AdvertiserSettings advertiser = new AdvertiserSettings(SupportedAdvertisers.IronSource, "https://developers.ironsrc.com/ironsource-mobile-unity/unity-plugin/", Gley.Common.Constants.USE_IRONSOURCE);
+                AdvertiserSettings advertiser = new AdvertiserSettings(SupportedAdvertisers.IronSource, "https://developers.ironsrc.com/ironsource-mobile-unity/unity-plugin/", global::Editor.Common.GameService.Constants.USE_IRONSOURCE);
                 advertiser.platformSettings = new List<PlatformSettings>
                 {
                     new PlatformSettings(SupportedPlatforms.Android,new AdvertiserId("App Key"),new AdvertiserId("Banner Placement"),new AdvertiserId("Interstitial Placement"),new AdvertiserId("Rewarded Placement"),true,true,true),
@@ -1018,7 +1019,7 @@ namespace GleyMobileAds
         public static void CreateAdSettings()
         {
             AdSettings asset = ScriptableObject.CreateInstance<AdSettings>();
-            Gley.Common.EditorUtilities.CreateFolder($"{rootFolder}/Resources");
+            EditorUtilities.CreateFolder($"{rootFolder}/Resources");
 
             AssetDatabase.CreateAsset(asset, $"{rootFolder}/Resources/AdSettingsData.asset");
             AssetDatabase.SaveAssets();
@@ -1057,50 +1058,50 @@ namespace GleyMobileAds
         {
             if (usePlaymaker)
             {
-                AddPreprocessorDirective(Gley.Common.Constants.USE_PLAYMAKER_SUPPORT, false, BuildTargetGroup.Android);
-                AddPreprocessorDirective(Gley.Common.Constants.USE_PLAYMAKER_SUPPORT, false, BuildTargetGroup.iOS);
-                AddPreprocessorDirective(Gley.Common.Constants.USE_PLAYMAKER_SUPPORT, false, BuildTargetGroup.WSA);
+                AddPreprocessorDirective(global::Editor.Common.GameService.Constants.USE_PLAYMAKER_SUPPORT, false, BuildTargetGroup.Android);
+                AddPreprocessorDirective(global::Editor.Common.GameService.Constants.USE_PLAYMAKER_SUPPORT, false, BuildTargetGroup.iOS);
+                AddPreprocessorDirective(global::Editor.Common.GameService.Constants.USE_PLAYMAKER_SUPPORT, false, BuildTargetGroup.WSA);
             }
             else
             {
-                AddPreprocessorDirective(Gley.Common.Constants.USE_PLAYMAKER_SUPPORT, true, BuildTargetGroup.Android);
-                AddPreprocessorDirective(Gley.Common.Constants.USE_PLAYMAKER_SUPPORT, true, BuildTargetGroup.iOS);
-                AddPreprocessorDirective(Gley.Common.Constants.USE_PLAYMAKER_SUPPORT, true, BuildTargetGroup.WSA);
+                AddPreprocessorDirective(global::Editor.Common.GameService.Constants.USE_PLAYMAKER_SUPPORT, true, BuildTargetGroup.Android);
+                AddPreprocessorDirective(global::Editor.Common.GameService.Constants.USE_PLAYMAKER_SUPPORT, true, BuildTargetGroup.iOS);
+                AddPreprocessorDirective(global::Editor.Common.GameService.Constants.USE_PLAYMAKER_SUPPORT, true, BuildTargetGroup.WSA);
             }
 
             if (useBolt)
             {
-                AddPreprocessorDirective(Gley.Common.Constants.USE_BOLT_SUPPORT, false, BuildTargetGroup.Android);
-                AddPreprocessorDirective(Gley.Common.Constants.USE_BOLT_SUPPORT, false, BuildTargetGroup.iOS);
-                AddPreprocessorDirective(Gley.Common.Constants.USE_BOLT_SUPPORT, false, BuildTargetGroup.WSA);
+                AddPreprocessorDirective(global::Editor.Common.GameService.Constants.USE_BOLT_SUPPORT, false, BuildTargetGroup.Android);
+                AddPreprocessorDirective(global::Editor.Common.GameService.Constants.USE_BOLT_SUPPORT, false, BuildTargetGroup.iOS);
+                AddPreprocessorDirective(global::Editor.Common.GameService.Constants.USE_BOLT_SUPPORT, false, BuildTargetGroup.WSA);
             }
             else
             {
-                AddPreprocessorDirective(Gley.Common.Constants.USE_BOLT_SUPPORT, true, BuildTargetGroup.Android);
-                AddPreprocessorDirective(Gley.Common.Constants.USE_BOLT_SUPPORT, true, BuildTargetGroup.iOS);
-                AddPreprocessorDirective(Gley.Common.Constants.USE_BOLT_SUPPORT, true, BuildTargetGroup.WSA);
+                AddPreprocessorDirective(global::Editor.Common.GameService.Constants.USE_BOLT_SUPPORT, true, BuildTargetGroup.Android);
+                AddPreprocessorDirective(global::Editor.Common.GameService.Constants.USE_BOLT_SUPPORT, true, BuildTargetGroup.iOS);
+                AddPreprocessorDirective(global::Editor.Common.GameService.Constants.USE_BOLT_SUPPORT, true, BuildTargetGroup.WSA);
             }
 
             if (useGameflow)
             {
-                AddPreprocessorDirective(Gley.Common.Constants.USE_GAMEFLOW_SUPPORT, false, BuildTargetGroup.Android);
-                AddPreprocessorDirective(Gley.Common.Constants.USE_GAMEFLOW_SUPPORT, false, BuildTargetGroup.iOS);
-                AddPreprocessorDirective(Gley.Common.Constants.USE_GAMEFLOW_SUPPORT, false, BuildTargetGroup.WSA);
+                AddPreprocessorDirective(global::Editor.Common.GameService.Constants.USE_GAMEFLOW_SUPPORT, false, BuildTargetGroup.Android);
+                AddPreprocessorDirective(global::Editor.Common.GameService.Constants.USE_GAMEFLOW_SUPPORT, false, BuildTargetGroup.iOS);
+                AddPreprocessorDirective(global::Editor.Common.GameService.Constants.USE_GAMEFLOW_SUPPORT, false, BuildTargetGroup.WSA);
             }
             else
             {
-                AddPreprocessorDirective(Gley.Common.Constants.USE_GAMEFLOW_SUPPORT, true, BuildTargetGroup.Android);
-                AddPreprocessorDirective(Gley.Common.Constants.USE_GAMEFLOW_SUPPORT, true, BuildTargetGroup.iOS);
-                AddPreprocessorDirective(Gley.Common.Constants.USE_GAMEFLOW_SUPPORT, true, BuildTargetGroup.WSA);
+                AddPreprocessorDirective(global::Editor.Common.GameService.Constants.USE_GAMEFLOW_SUPPORT, true, BuildTargetGroup.Android);
+                AddPreprocessorDirective(global::Editor.Common.GameService.Constants.USE_GAMEFLOW_SUPPORT, true, BuildTargetGroup.iOS);
+                AddPreprocessorDirective(global::Editor.Common.GameService.Constants.USE_GAMEFLOW_SUPPORT, true, BuildTargetGroup.WSA);
             }
 
             if (enableATT)
             {
-                AddPreprocessorDirective(Gley.Common.Constants.USE_ATT, false, BuildTargetGroup.iOS);
+                AddPreprocessorDirective(global::Editor.Common.GameService.Constants.USE_ATT, false, BuildTargetGroup.iOS);
             }
             else
             {
-                AddPreprocessorDirective(Gley.Common.Constants.USE_ATT, true, BuildTargetGroup.iOS);
+                AddPreprocessorDirective(global::Editor.Common.GameService.Constants.USE_ATT, true, BuildTargetGroup.iOS);
             }
 
 
@@ -1131,7 +1132,7 @@ namespace GleyMobileAds
                             {
                                 if (advertiserSettings[i].advertiser == SupportedAdvertisers.Admob)
                                 {
-                                    AddPreprocessorDirective(Gley.Common.Constants.USE_ADMOB_PATCH, true, BuildTargetGroup.Android);
+                                    AddPreprocessorDirective(global::Editor.Common.GameService.Constants.USE_ADMOB_PATCH, true, BuildTargetGroup.Android);
                                 }
                                 AddPreprocessorDirective(advertiserSettings[i].preprocessorDirective, true, BuildTargetGroup.Android);                             
                             }
@@ -1139,7 +1140,7 @@ namespace GleyMobileAds
                             {
                                 if (advertiserSettings[i].advertiser == SupportedAdvertisers.Admob)
                                 {
-                                    AddPreprocessorDirective(Gley.Common.Constants.USE_ADMOB_PATCH, true, BuildTargetGroup.iOS);
+                                    AddPreprocessorDirective(global::Editor.Common.GameService.Constants.USE_ADMOB_PATCH, true, BuildTargetGroup.iOS);
                                 }
                                 AddPreprocessorDirective(advertiserSettings[i].preprocessorDirective, true, BuildTargetGroup.iOS);
                             }
@@ -1154,8 +1155,8 @@ namespace GleyMobileAds
                 {
                     if (advertiserSettings[i].advertiser == SupportedAdvertisers.Admob)
                     {
-                        AddPreprocessorDirective(Gley.Common.Constants.USE_ADMOB_PATCH, true, BuildTargetGroup.Android);
-                        AddPreprocessorDirective(Gley.Common.Constants.USE_ADMOB_PATCH, true, BuildTargetGroup.iOS);
+                        AddPreprocessorDirective(global::Editor.Common.GameService.Constants.USE_ADMOB_PATCH, true, BuildTargetGroup.Android);
+                        AddPreprocessorDirective(global::Editor.Common.GameService.Constants.USE_ADMOB_PATCH, true, BuildTargetGroup.iOS);
                     }
                     AddPreprocessorDirective(advertiserSettings[i].preprocessorDirective, true, BuildTargetGroup.Android);
                     AddPreprocessorDirective(advertiserSettings[i].preprocessorDirective, true, BuildTargetGroup.iOS);

@@ -8,10 +8,11 @@ using System.Text.RegularExpressions;
 using _Common.IAP_Replace_AssetID;
 using CommonHandler;
 using EasyIAP_new.Scripts;
+using Editor.Common.GameService;
 using UnityEditor;
 using UnityEngine;
 
-namespace Editor._CommonEditor
+namespace Editor.EasyIAP_new
 {
     public class IAPSettingsWindowNew : EditorWindow
     {
@@ -48,7 +49,7 @@ namespace Editor._CommonEditor
             string path = $"{rootFolder}/Scripts/Version.txt";
 
             StreamReader reader = new StreamReader(path);
-            string longVersion = JsonUtility.FromJson<Gley.Common.AssetVersion>(reader.ReadToEnd()).longVersion;
+            string longVersion = JsonUtility.FromJson<AssetVersion>(reader.ReadToEnd()).longVersion;
 
             // Get existing open window or if none, make a new one:
             IAPSettingsWindowNew window = (IAPSettingsWindowNew)GetWindow(typeof(IAPSettingsWindowNew));
@@ -59,7 +60,7 @@ namespace Editor._CommonEditor
 
         static bool LoadRootFolder()
         {
-            rootFolder = Gley.Common.EditorUtilities.FindFolder(FOLDER_NAME, PARENT_FOLDER);
+            rootFolder = EditorUtilities.FindFolder(FOLDER_NAME, PARENT_FOLDER);
             if (rootFolder == null)
             {
                 Debug.LogError($"Folder Not Found:'{PARENT_FOLDER}/{FOLDER_NAME}'");
@@ -111,92 +112,92 @@ namespace Editor._CommonEditor
         {
             if (useForGooglePlay)
             {
-                Gley.Common.PreprocessorDirective.AddToPlatform(Gley.Common.Constants.GleyIAPGooglePlay, false, BuildTargetGroup.Android);
+                PreprocessorDirective.AddToPlatform(Constants.GleyIAPGooglePlay, false, BuildTargetGroup.Android);
 #if GleyIAPEnabled
                 UnityEditor.Purchasing.UnityPurchasingEditor.TargetAndroidStore(UnityEngine.Purchasing.AppStore.GooglePlay);
 #endif
             }
             else
             {
-                Gley.Common.PreprocessorDirective.AddToPlatform(Gley.Common.Constants.GleyIAPGooglePlay, true, BuildTargetGroup.Android);
+                PreprocessorDirective.AddToPlatform(Constants.GleyIAPGooglePlay, true, BuildTargetGroup.Android);
             }
 
             if (useForAmazon)
             {
-                Gley.Common.PreprocessorDirective.AddToPlatform(Gley.Common.Constants.GleyIAPAmazon, false, BuildTargetGroup.Android);
+                PreprocessorDirective.AddToPlatform(Constants.GleyIAPAmazon, false, BuildTargetGroup.Android);
 #if GleyIAPEnabled
                 UnityEditor.Purchasing.UnityPurchasingEditor.TargetAndroidStore(UnityEngine.Purchasing.AppStore.AmazonAppStore);
 #endif
             }
             else
             {
-                Gley.Common.PreprocessorDirective.AddToPlatform(Gley.Common.Constants.GleyIAPAmazon, true, BuildTargetGroup.Android);
+                PreprocessorDirective.AddToPlatform(Constants.GleyIAPAmazon, true, BuildTargetGroup.Android);
             }
 
             if (useForIos)
             {
-                Gley.Common.PreprocessorDirective.AddToPlatform(Gley.Common.Constants.GleyIAPiOS, false, BuildTargetGroup.iOS);
+                PreprocessorDirective.AddToPlatform(Constants.GleyIAPiOS, false, BuildTargetGroup.iOS);
             }
             else
             {
-                Gley.Common.PreprocessorDirective.AddToPlatform(Gley.Common.Constants.GleyIAPiOS, true, BuildTargetGroup.iOS);
+                PreprocessorDirective.AddToPlatform(Constants.GleyIAPiOS, true, BuildTargetGroup.iOS);
             }
 
             if (useForMac)
             {
-                Gley.Common.PreprocessorDirective.AddToPlatform(Gley.Common.Constants.GleyIAPMacOS, false, BuildTargetGroup.Standalone);
+                PreprocessorDirective.AddToPlatform(Constants.GleyIAPMacOS, false, BuildTargetGroup.Standalone);
             }
             else
             {
-                Gley.Common.PreprocessorDirective.AddToPlatform(Gley.Common.Constants.GleyIAPMacOS, true, BuildTargetGroup.Standalone);
+                PreprocessorDirective.AddToPlatform(Constants.GleyIAPMacOS, true, BuildTargetGroup.Standalone);
             }
 
             if (useForWindows)
             {
-                Gley.Common.PreprocessorDirective.AddToPlatform(Gley.Common.Constants.GleyIAPWindows, false, BuildTargetGroup.WSA);
+                PreprocessorDirective.AddToPlatform(Constants.GleyIAPWindows, false, BuildTargetGroup.WSA);
             }
             else
             {
-                Gley.Common.PreprocessorDirective.AddToPlatform(Gley.Common.Constants.GleyIAPWindows, true, BuildTargetGroup.WSA);
+                PreprocessorDirective.AddToPlatform(Constants.GleyIAPWindows, true, BuildTargetGroup.WSA);
             }
 
 
             if (useReceiptValidation)
             {
-                Gley.Common.PreprocessorDirective.AddToPlatform(Gley.Common.Constants.GleyUseValidation, false, BuildTargetGroup.Android);
-                Gley.Common.PreprocessorDirective.AddToPlatform(Gley.Common.Constants.GleyUseValidation, false, BuildTargetGroup.iOS);
+                PreprocessorDirective.AddToPlatform(Constants.GleyUseValidation, false, BuildTargetGroup.Android);
+                PreprocessorDirective.AddToPlatform(Constants.GleyUseValidation, false, BuildTargetGroup.iOS);
             }
             else
             {
-                Gley.Common.PreprocessorDirective.AddToPlatform(Gley.Common.Constants.GleyUseValidation, true, BuildTargetGroup.Android);
-                Gley.Common.PreprocessorDirective.AddToPlatform(Gley.Common.Constants.GleyUseValidation, true, BuildTargetGroup.iOS);
+                PreprocessorDirective.AddToPlatform(Constants.GleyUseValidation, true, BuildTargetGroup.Android);
+                PreprocessorDirective.AddToPlatform(Constants.GleyUseValidation, true, BuildTargetGroup.iOS);
             }
 
             if (usePlaymaker)
             {
-                Gley.Common.PreprocessorDirective.AddToCurrent(Gley.Common.Constants.USE_PLAYMAKER_SUPPORT, false);
+                PreprocessorDirective.AddToCurrent(Constants.USE_PLAYMAKER_SUPPORT, false);
             }
             else
             {
-                Gley.Common.PreprocessorDirective.AddToCurrent(Gley.Common.Constants.USE_PLAYMAKER_SUPPORT, true);
+                PreprocessorDirective.AddToCurrent(Constants.USE_PLAYMAKER_SUPPORT, true);
             }
 
             if (useBolt)
             {
-                Gley.Common.PreprocessorDirective.AddToCurrent(Gley.Common.Constants.USE_BOLT_SUPPORT, false);
+                PreprocessorDirective.AddToCurrent(Constants.USE_BOLT_SUPPORT, false);
             }
             else
             {
-                Gley.Common.PreprocessorDirective.AddToCurrent(Gley.Common.Constants.USE_BOLT_SUPPORT, true);
+                PreprocessorDirective.AddToCurrent(Constants.USE_BOLT_SUPPORT, true);
             }
 
             if (useGameFlow)
             {
-                Gley.Common.PreprocessorDirective.AddToCurrent(Gley.Common.Constants.USE_GAMEFLOW_SUPPORT, false);
+                PreprocessorDirective.AddToCurrent(Constants.USE_GAMEFLOW_SUPPORT, false);
             }
             else
             {
-                Gley.Common.PreprocessorDirective.AddToCurrent(Gley.Common.Constants.USE_GAMEFLOW_SUPPORT, true);
+                PreprocessorDirective.AddToCurrent(Constants.USE_GAMEFLOW_SUPPORT, true);
             }
 
             iapSettings.debug = debug;
@@ -260,7 +261,7 @@ namespace Editor._CommonEditor
 
             if (GUILayout.Button("Import Unity IAP SDK"))
             {
-                Gley.Common.ImportRequiredPackages.ImportPackage("com.unity.purchasing", CompleteMethod);
+                ImportRequiredPackages.ImportPackage("com.unity.purchasing", CompleteMethod);
             }
             EditorGUILayout.Space();
 
@@ -281,7 +282,7 @@ namespace Editor._CommonEditor
                    
                     localShopProducts[i].assetID = EditorGUILayout.IntField("AssetID:", localShopProducts[i].assetID);
                     
-                    localShopProducts[i].productType = (EasyIAP_new.Scripts.ProductType)EditorGUILayout.EnumPopup("Product Type:", localShopProducts[i].productType);
+                    localShopProducts[i].productType = (global::EasyIAP_new.Scripts.ProductType)EditorGUILayout.EnumPopup("Product Type:", localShopProducts[i].productType);
                     
                     localShopProducts[i].value = EditorGUILayout.IntField("Reward Value:", localShopProducts[i].value);
 
@@ -416,7 +417,7 @@ namespace Editor._CommonEditor
         {
            // Debug.Log(rootFolder);
             IAPSettings_New asset = CreateInstance<IAPSettings_New>();
-            Gley.Common.EditorUtilities.CreateFolder($"{rootFolder}/Resources");
+            EditorUtilities.CreateFolder($"{rootFolder}/Resources");
             AssetDatabase.CreateAsset(asset, $"{rootFolder}/Resources/IAPData.asset");
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();

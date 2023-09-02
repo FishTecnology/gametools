@@ -1,7 +1,6 @@
 using UnityEditor;
-using UnityEngine;
 
-namespace Gley.Common
+namespace Editor.Common.GameService
 {
     public class EditorUtilities
     {

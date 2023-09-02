@@ -1,5 +1,6 @@
 ﻿using System.IO;
 using CommonHandler;
+using Editor.Common.GameService;
 using GleyRateGame;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -43,7 +44,7 @@ namespace Editor.RateGame
             string path = $"{rootFolder}/Scripts/Version.txt";
 
             StreamReader reader = new StreamReader(path);
-            string longVersion = JsonUtility.FromJson<Gley.Common.AssetVersion>(reader.ReadToEnd()).longVersion;
+            string longVersion = JsonUtility.FromJson<AssetVersion>(reader.ReadToEnd()).longVersion;
 
             SettingsWindow window = (SettingsWindow)GetWindow(typeof(SettingsWindow));
             window.titleContent = new GUIContent("Rate Game - v." + longVersion);
@@ -53,7 +54,7 @@ namespace Editor.RateGame
 
         static bool LoadRootFolder()
         {
-            rootFolder = Gley.Common.EditorUtilities.FindFolder(FOLDER_NAME, PARENT_FOLDER);
+            rootFolder = EditorUtilities.FindFolder(FOLDER_NAME, PARENT_FOLDER);
             if (rootFolder == null)
             {
                 Debug.LogError($"Folder Not Found:'{PARENT_FOLDER}/{FOLDER_NAME}'");
@@ -288,7 +289,7 @@ namespace Editor.RateGame
         private void CreateAdSettings()
         {
             RateGameSettings asset = ScriptableObject.CreateInstance<RateGameSettings>();
-            Gley.Common.EditorUtilities.CreateFolder($"{rootFolder}/Resources");
+            EditorUtilities.CreateFolder($"{rootFolder}/Resources");
 
             AssetDatabase.CreateAsset(asset, $"{rootFolder}/Resources/RateGameSettingsData.asset");
             AssetDatabase.SaveAssets();

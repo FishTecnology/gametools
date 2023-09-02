@@ -1,4 +1,4 @@
-﻿namespace Gley.Common
+﻿namespace Editor.Common.GameService
 {
     [System.Serializable]
     public class AssetVersion

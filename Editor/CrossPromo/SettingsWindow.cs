@@ -1,9 +1,11 @@
 ﻿
 using System.IO;
 using CommonHandler;
+using Editor.Common.GameService;
 using GleyCrossPromo;
 using UnityEditor;
 using UnityEngine;
+using Constants = Editor.Common.GameService.Constants;
 
 namespace Editor.CrossPromo
 {
@@ -33,7 +35,7 @@ namespace Editor.CrossPromo
 
             string path = $"{rootFolder}/Scripts/Version.txt";
             StreamReader reader = new StreamReader(path);
-            string longVersion = JsonUtility.FromJson<Gley.Common.AssetVersion>(reader.ReadToEnd()).longVersion;
+            string longVersion = JsonUtility.FromJson<AssetVersion>(reader.ReadToEnd()).longVersion;
 
             SettingsWindow window = (SettingsWindow)GetWindow(typeof(SettingsWindow));
             window.titleContent = new GUIContent("Cross Promo - v." + longVersion);
@@ -43,7 +45,7 @@ namespace Editor.CrossPromo
 
         static bool LoadRootFolder()
         {
-            rootFolder = Gley.Common.EditorUtilities.FindFolder(FOLDER_NAME, PARENT_FOLDER);
+            rootFolder = EditorUtilities.FindFolder(FOLDER_NAME, PARENT_FOLDER);
             if (rootFolder == null)
             {
                 Debug.LogError($"Folder Not Found:'{PARENT_FOLDER}/{FOLDER_NAME}'");
@@ -211,7 +213,7 @@ namespace Editor.CrossPromo
         {
             if (usePlaymaker)
             {
-                AddPreprocessorDirective(Constants.USE_PLAYMAKER_SUPPORT, false, BuildTargetGroup.Android);
+                AddPreprocessorDirective( Constants.USE_PLAYMAKER_SUPPORT, false, BuildTargetGroup.Android);
                 AddPreprocessorDirective(Constants.USE_PLAYMAKER_SUPPORT, false, BuildTargetGroup.iOS);
                 AddPreprocessorDirective(Constants.USE_PLAYMAKER_SUPPORT, false, BuildTargetGroup.WSA);
             }
@@ -281,7 +283,7 @@ namespace Editor.CrossPromo
 
         private void GenerateFile(PromoFile promoFile, string fileName)
         {
-            Gley.Common.EditorUtilities.CreateFolder($"{rootFolder}/PromoFiles");
+            EditorUtilities.CreateFolder($"{rootFolder}/PromoFiles");
 
             string json = JsonUtility.ToJson(promoFile);
             File.WriteAllText($"{Application.dataPath}/{rootWithoutAssets}/PromoFiles/" + fileName + ".txt", json);
@@ -292,7 +294,7 @@ namespace Editor.CrossPromo
         public static void CreateAdSettings()
         {
             CrossPromoSettings asset = CreateInstance<CrossPromoSettings>();
-            Gley.Common.EditorUtilities.CreateFolder($"{rootFolder}/Resources");
+            EditorUtilities.CreateFolder($"{rootFolder}/Resources");
            
             AssetDatabase.CreateAsset(asset, $"{rootFolder}/Resources/CrossPromoSettingsData.asset");
             AssetDatabase.SaveAssets();

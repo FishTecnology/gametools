@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using CommonHandler;
+using Editor.Common.GameService;
 using GleyLocalization;
 using UnityEditor;
 using UnityEngine;
@@ -43,7 +44,7 @@ namespace Editor.Localization
             string path = $"{rootFolder}/Scripts/Version.txt";
 
             StreamReader reader = new StreamReader(path);
-            string longVersion = JsonUtility.FromJson<Gley.Common.AssetVersion>(reader.ReadToEnd()).longVersion;
+            string longVersion = JsonUtility.FromJson<AssetVersion>(reader.ReadToEnd()).longVersion;
 
             SettingsWindow window = (SettingsWindow)GetWindow(typeof(SettingsWindow));
             window.titleContent =new GUIContent("Localization - v." + longVersion);
@@ -54,7 +55,7 @@ namespace Editor.Localization
 
         static bool LoadRootFolder()
         {
-            rootFolder = Gley.Common.EditorUtilities.FindFolder(FOLDER_NAME, PARENT_FOLDER);
+            rootFolder = EditorUtilities.FindFolder(FOLDER_NAME, PARENT_FOLDER);
             if (rootFolder == null)
             {
                 Debug.LogError($"Folder Not Found:'{PARENT_FOLDER}/{FOLDER_NAME}'");
@@ -330,7 +331,7 @@ namespace Editor.Localization
         private void CreateDailyRewardsSettings()
         {
             LocalizationSettings asset = ScriptableObject.CreateInstance<LocalizationSettings>();
-            Gley.Common.EditorUtilities.CreateFolder($"{rootFolder}/Resources");
+            EditorUtilities.CreateFolder($"{rootFolder}/Resources");
 
             AssetDatabase.CreateAsset(asset, $"{rootFolder}/Resources/LocalizationSettingsData.asset");
             AssetDatabase.SaveAssets();
