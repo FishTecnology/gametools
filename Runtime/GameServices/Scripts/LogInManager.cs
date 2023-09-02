@@ -65,8 +65,8 @@ using UnityEngine.SocialPlatforms.GameCenter;
             });
         }
 
-       
         
+#if UseGooglePlayGamesPlugin
         private void ProcessAuthentication(SignInStatus status) {
             if (status == SignInStatus.Success) {
                 Debug.Log("sign in success");
@@ -78,6 +78,7 @@ using UnityEngine.SocialPlatforms.GameCenter;
                 // PlayGamesPlatform.Instance.ManuallyAuthenticate(ProcessAuthentication).
             }
         }
+#endif
 //        /// <summary>
 //        /// Sign out from Google play
 //        /// </summary>
