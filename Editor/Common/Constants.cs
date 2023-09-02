@@ -1,4 +1,4 @@
-﻿namespace Editor.Common.GameService
+﻿namespace Gley.Common
 {
     public class Constants
     {

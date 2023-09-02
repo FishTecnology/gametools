@@ -1,6 +1,6 @@
 ﻿using UnityEditor;
 
-namespace Editor.Common.GameService
+namespace Gley.Common
 {
     public class PreprocessorDirective
     {

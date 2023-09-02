@@ -3,7 +3,7 @@ using UnityEditor.PackageManager.Requests;
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace Editor.Common.GameService
+namespace Gley.Common
 {
     public class ImportRequiredPackages
     {

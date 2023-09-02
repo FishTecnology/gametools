@@ -1,12 +1,10 @@
 ﻿
 using System.IO;
 using CommonHandler;
-using Editor.Common;
-using Editor.Common.GameService;
+using Gley.Common;
 using GleyCrossPromo;
 using UnityEditor;
 using UnityEngine;
-using Constants = Editor.Common.GameService.Constants;
 
 namespace Editor.CrossPromo
 {
@@ -214,41 +212,41 @@ namespace Editor.CrossPromo
         {
             if (usePlaymaker)
             {
-                AddPreprocessorDirective( Constants.USE_PLAYMAKER_SUPPORT, false, BuildTargetGroup.Android);
-                AddPreprocessorDirective(Constants.USE_PLAYMAKER_SUPPORT, false, BuildTargetGroup.iOS);
-                AddPreprocessorDirective(Constants.USE_PLAYMAKER_SUPPORT, false, BuildTargetGroup.WSA);
+                AddPreprocessorDirective( GleyCrossPromo.Constants.USE_PLAYMAKER_SUPPORT, false, BuildTargetGroup.Android);
+                AddPreprocessorDirective(GleyCrossPromo.Constants.USE_PLAYMAKER_SUPPORT, false, BuildTargetGroup.iOS);
+                AddPreprocessorDirective(GleyCrossPromo.Constants.USE_PLAYMAKER_SUPPORT, false, BuildTargetGroup.WSA);
             }
             else
             {
-                AddPreprocessorDirective(Constants.USE_PLAYMAKER_SUPPORT, true, BuildTargetGroup.Android);
-                AddPreprocessorDirective(Constants.USE_PLAYMAKER_SUPPORT, true, BuildTargetGroup.iOS);
-                AddPreprocessorDirective(Constants.USE_PLAYMAKER_SUPPORT, true, BuildTargetGroup.WSA);
+                AddPreprocessorDirective(GleyCrossPromo.Constants.USE_PLAYMAKER_SUPPORT, true, BuildTargetGroup.Android);
+                AddPreprocessorDirective(GleyCrossPromo.Constants.USE_PLAYMAKER_SUPPORT, true, BuildTargetGroup.iOS);
+                AddPreprocessorDirective(GleyCrossPromo.Constants.USE_PLAYMAKER_SUPPORT, true, BuildTargetGroup.WSA);
             }
 
             if (useBolt)
             {
-                AddPreprocessorDirective(Constants.USE_BOLT_SUPPORT, false, BuildTargetGroup.Android);
-                AddPreprocessorDirective(Constants.USE_BOLT_SUPPORT, false, BuildTargetGroup.iOS);
-                AddPreprocessorDirective(Constants.USE_BOLT_SUPPORT, false, BuildTargetGroup.WSA);
+                AddPreprocessorDirective(GleyCrossPromo.Constants.USE_BOLT_SUPPORT, false, BuildTargetGroup.Android);
+                AddPreprocessorDirective(GleyCrossPromo.Constants.USE_BOLT_SUPPORT, false, BuildTargetGroup.iOS);
+                AddPreprocessorDirective(GleyCrossPromo.Constants.USE_BOLT_SUPPORT, false, BuildTargetGroup.WSA);
             }
             else
             {
-                AddPreprocessorDirective(Constants.USE_BOLT_SUPPORT, true, BuildTargetGroup.Android);
-                AddPreprocessorDirective(Constants.USE_BOLT_SUPPORT, true, BuildTargetGroup.iOS);
-                AddPreprocessorDirective(Constants.USE_BOLT_SUPPORT, true, BuildTargetGroup.WSA);
+                AddPreprocessorDirective(GleyCrossPromo.Constants.USE_BOLT_SUPPORT, true, BuildTargetGroup.Android);
+                AddPreprocessorDirective(GleyCrossPromo.Constants.USE_BOLT_SUPPORT, true, BuildTargetGroup.iOS);
+                AddPreprocessorDirective(GleyCrossPromo.Constants.USE_BOLT_SUPPORT, true, BuildTargetGroup.WSA);
             }
 
             if (useGameflow)
             {
-                AddPreprocessorDirective(Constants.USE_GAMEFLOW_SUPPORT, false, BuildTargetGroup.Android);
-                AddPreprocessorDirective(Constants.USE_GAMEFLOW_SUPPORT, false, BuildTargetGroup.iOS);
-                AddPreprocessorDirective(Constants.USE_GAMEFLOW_SUPPORT, false, BuildTargetGroup.WSA);
+                AddPreprocessorDirective(GleyCrossPromo.Constants.USE_GAMEFLOW_SUPPORT, false, BuildTargetGroup.Android);
+                AddPreprocessorDirective(GleyCrossPromo.Constants.USE_GAMEFLOW_SUPPORT, false, BuildTargetGroup.iOS);
+                AddPreprocessorDirective(GleyCrossPromo.Constants.USE_GAMEFLOW_SUPPORT, false, BuildTargetGroup.WSA);
             }
             else
             {
-                AddPreprocessorDirective(Constants.USE_GAMEFLOW_SUPPORT, true, BuildTargetGroup.Android);
-                AddPreprocessorDirective(Constants.USE_GAMEFLOW_SUPPORT, true, BuildTargetGroup.iOS);
-                AddPreprocessorDirective(Constants.USE_GAMEFLOW_SUPPORT, true, BuildTargetGroup.WSA);
+                AddPreprocessorDirective(GleyCrossPromo.Constants.USE_GAMEFLOW_SUPPORT, true, BuildTargetGroup.Android);
+                AddPreprocessorDirective(GleyCrossPromo.Constants.USE_GAMEFLOW_SUPPORT, true, BuildTargetGroup.iOS);
+                AddPreprocessorDirective(GleyCrossPromo.Constants.USE_GAMEFLOW_SUPPORT, true, BuildTargetGroup.WSA);
             }
         }
 

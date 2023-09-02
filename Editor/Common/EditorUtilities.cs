@@ -1,8 +1,10 @@
+using System.Linq;
 using UnityEditor;
+using UnityEngine;
 
-namespace Editor.Common
+namespace Gley.Common
 {
-    public static class EditorUtilities
+    public class EditorUtilities
     {
         /// <summary>
         /// Create a folder at path recursively
@@ -31,9 +33,8 @@ namespace Editor.Common
         public static string FindFolder(string folderName, string parent)
         {
             string result = null;
-           // var folders = AssetDatabase.GetSubFolders("Assets");
             var folders = AssetDatabase.GetSubFolders("Packages/com.lilytec.gametools");
-           // Debug.Log($"foleder have {folders.Length} folders");
+          
             foreach (var folder in folders)
             {
                 result = Recursive(folder, folderName, parent);

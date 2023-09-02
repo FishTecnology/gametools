@@ -1,11 +1,12 @@
 ﻿using System.IO;
 using CommonHandler;
-using Editor.Common;
-using Editor.Common.GameService;
+
+using Gley.Common;
 using GleyPushNotifications;
 using UnityEditor;
 using UnityEngine;
-using Constants = Editor.Common.GameService.Constants;
+using Constants = Gley.Common.Constants;
+
 
 namespace Editor.Notification
 {
@@ -155,35 +156,35 @@ namespace Editor.Notification
         {
             if (usePlaymaker)
             {
-                PreprocessorDirective.AddToPlatform(Constants.USE_PLAYMAKER_SUPPORT, false, BuildTargetGroup.Android);
-                PreprocessorDirective.AddToPlatform(Constants.USE_PLAYMAKER_SUPPORT, false, BuildTargetGroup.iOS);
+                PreprocessorDirective.AddToPlatform(GleyPushNotifications.Constants.USE_PLAYMAKER_SUPPORT, false, BuildTargetGroup.Android);
+                PreprocessorDirective.AddToPlatform(GleyPushNotifications.Constants.USE_PLAYMAKER_SUPPORT, false, BuildTargetGroup.iOS);
             }
             else
             {
-                PreprocessorDirective.AddToPlatform(Constants.USE_PLAYMAKER_SUPPORT, true, BuildTargetGroup.Android);
-                PreprocessorDirective.AddToPlatform(Constants.USE_PLAYMAKER_SUPPORT, true, BuildTargetGroup.iOS);
+                PreprocessorDirective.AddToPlatform(GleyPushNotifications.Constants.USE_PLAYMAKER_SUPPORT, true, BuildTargetGroup.Android);
+                PreprocessorDirective.AddToPlatform(GleyPushNotifications.Constants.USE_PLAYMAKER_SUPPORT, true, BuildTargetGroup.iOS);
             }
 
             if (useBolt)
             {
-                PreprocessorDirective.AddToPlatform(Constants.USE_BOLT_SUPPORT, false, BuildTargetGroup.Android);
-                PreprocessorDirective.AddToPlatform(Constants.USE_BOLT_SUPPORT, false, BuildTargetGroup.iOS);
+                PreprocessorDirective.AddToPlatform(GleyPushNotifications.Constants.USE_BOLT_SUPPORT, false, BuildTargetGroup.Android);
+                PreprocessorDirective.AddToPlatform(GleyPushNotifications.Constants.USE_BOLT_SUPPORT, false, BuildTargetGroup.iOS);
             }
             else
             {
-                PreprocessorDirective.AddToPlatform(Constants.USE_BOLT_SUPPORT, true, BuildTargetGroup.Android);
-                PreprocessorDirective.AddToPlatform(Constants.USE_BOLT_SUPPORT, true, BuildTargetGroup.iOS);
+                PreprocessorDirective.AddToPlatform(GleyPushNotifications.Constants.USE_BOLT_SUPPORT, true, BuildTargetGroup.Android);
+                PreprocessorDirective.AddToPlatform(GleyPushNotifications.Constants.USE_BOLT_SUPPORT, true, BuildTargetGroup.iOS);
             }
 
             if (useGameflow)
             {
-                PreprocessorDirective.AddToPlatform(Constants.USE_GAMEFLOW_SUPPORT, false, BuildTargetGroup.Android);
-                PreprocessorDirective.AddToPlatform(Constants.USE_GAMEFLOW_SUPPORT, false, BuildTargetGroup.iOS);
+                PreprocessorDirective.AddToPlatform(GleyPushNotifications.Constants.USE_GAMEFLOW_SUPPORT, false, BuildTargetGroup.Android);
+                PreprocessorDirective.AddToPlatform(GleyPushNotifications.Constants.USE_GAMEFLOW_SUPPORT, false, BuildTargetGroup.iOS);
             }
             else
             {
-                PreprocessorDirective.AddToPlatform(Constants.USE_GAMEFLOW_SUPPORT, true, BuildTargetGroup.Android);
-                PreprocessorDirective.AddToPlatform(Constants.USE_GAMEFLOW_SUPPORT, true, BuildTargetGroup.iOS);
+                PreprocessorDirective.AddToPlatform(GleyPushNotifications.Constants.USE_GAMEFLOW_SUPPORT, true, BuildTargetGroup.Android);
+                PreprocessorDirective.AddToPlatform(GleyPushNotifications.Constants.USE_GAMEFLOW_SUPPORT, true, BuildTargetGroup.iOS);
             }
         }
 

@@ -1,7 +1,6 @@
 ﻿using System.IO;
 using CommonHandler;
-using Editor.Common;
-using Editor.Common.GameService;
+using Gley.Common;
 using GleyRateGame;
 using UnityEditor;
 using UnityEditor.SceneManagement;
