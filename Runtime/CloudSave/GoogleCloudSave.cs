@@ -210,13 +210,5 @@ public class GoogleCloudSave
       }
    }
 
- public void SaveToCloud<T>(T fileToSave,string cloudFileName,DataSource dataSource,ConflictResolutionStrategy conflictResolutionStrategy, Action<PlayServiceError> errorCallBack = null)where T:class ,new(){
-     Debug.LogWarning("未监测到GooglePlayGames插件");
-   }
-
- public void LoadFromCloud<T>(string cloudFileName,DataSource dataSource,ConflictResolutionStrategy conflictResolutionStrategy,UnityAction<T> LoadComplete,Action< PlayServiceError> errorCallBack = null)where T:class ,new (){
-      Debug.LogWarning("未监测到GooglePlayGames插件");
-   }
-
 }
 #endif
