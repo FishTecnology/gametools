@@ -34,6 +34,10 @@ public enum SaveMethod : byte{
    LocalFile,
    GoogleCloud,
 }
+
+#if UseGooglePlayGamesPlugin
+
+
 [Serializable]
 public class GoogleCloudSave{
    //向Google请求（取或是存）存储都是以byte流进行存储的
@@ -184,8 +188,35 @@ var platform =  ( PlayGamesPlatform) Social.Active;
     platform.SavedGame.OpenWithAutomaticConflictResolution(cloudFileName,dataSource,conflictResolutionStrategy,openCloudCallback);
 #endif
    }
-   
+
 }
+#else
 
 
 
+[Serializable]
+public class GoogleCloudSave
+{
+   //向Google请求（取或是存）存储都是以byte流进行存储的
+   private static GoogleCloudSave instance;
+
+   public static GoogleCloudSave Instance {
+      get {
+         if (instance == null) {
+            instance = new GoogleCloudSave();
+         }
+
+         return instance;
+      }
+   }
+
+ public void SaveToCloud<T>(T fileToSave,string cloudFileName,DataSource dataSource,ConflictResolutionStrategy conflictResolutionStrategy, Action<PlayServiceError> errorCallBack = null)where T:class ,new(){
+     Debug.LogWarning("未监测到GooglePlayGames插件");
+   }
+
+ public void LoadFromCloud<T>(string cloudFileName,DataSource dataSource,ConflictResolutionStrategy conflictResolutionStrategy,UnityAction<T> LoadComplete,Action< PlayServiceError> errorCallBack = null)where T:class ,new (){
+      Debug.LogWarning("未监测到GooglePlayGames插件");
+   }
+
+}
+#endif
