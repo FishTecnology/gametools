@@ -1,8 +1,8 @@
 using UnityEditor;
 
-namespace Editor.Common.GameService
+namespace Editor.Common
 {
-    public class EditorUtilities
+    public static class EditorUtilities
     {
         /// <summary>
         /// Create a folder at path recursively
@@ -32,7 +32,7 @@ namespace Editor.Common.GameService
         {
             string result = null;
            // var folders = AssetDatabase.GetSubFolders("Assets");
-            var folders = AssetDatabase.GetSubFolders("Packages/com.lilytec.monetization");
+            var folders = AssetDatabase.GetSubFolders("Packages/com.lilytec.gametools");
            // Debug.Log($"foleder have {folders.Length} folders");
             foreach (var folder in folders)
             {
