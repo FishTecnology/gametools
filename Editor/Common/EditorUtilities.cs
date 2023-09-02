@@ -2,7 +2,7 @@ using UnityEditor;
 
 namespace Editor.Common
 {
-    public class EditorUtilities
+    public static class EditorUtilities
     {
         /// <summary>
         /// Create a folder at path recursively
