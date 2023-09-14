@@ -13,6 +13,36 @@
       "displayName": "Customization Samples",
       "description": "This sample demonstrates how to implement all service.",
       "path": "Samples"
+    },
+    {
+      "displayName": "02_Ads",
+      "description": "This sample demonstrates how to implement all service.",
+      "path": "Samples/02_Ads"
+    },
+    {
+      "displayName": "03_IAP",
+      "description": "This sample demonstrates how to implement all service.",
+      "path": "Samples/03_IAP"
+    },
+    {
+      "displayName": "06_GoogleSave",
+      "description": "This sample demonstrates how to implement all service.",
+      "path": "Samples/06_GoogleSave"
+    },
+    {
+      "displayName": "07_GameService",
+      "description": "This sample demonstrates how to implement all service.",
+      "path": "Samples/07_GameService"
+    },
+    {
+      "displayName": "08_WhitePack",
+      "description": "This sample demonstrates how to implement all service.",
+      "path": "Samples/08_WhitePack"
+    },
+    {
+      "displayName": "09_ServiceExamples",
+      "description": "This sample demonstrates how to implement all service.",
+      "path": "Samples/09_ServiceExamples"
     }
   ]
 }

@@ -53,9 +53,9 @@ using UnityEngine.SocialPlatforms.GameCenter;
                 }
                 else
                 {
-    #if UseGooglePlayGamesPlugin
+#if UseGooglePlayGamesPlugin
                         PlayGamesPlatform.Instance.ManuallyAuthenticate(ProcessAuthentication);
-    #endif
+#endif
                     Debug.Log("Authentication failed.return code:"+str);
                     if (LoginComplete != null)
                     {

@@ -17,7 +17,7 @@ MonoBehaviour:
   usePlaymaker: 0
   useBolt: 0
   useGameFlow: 0
-  useForGooglePlay: 0
+  useForGooglePlay: 1
   useForAmazon: 0
   useForIos: 0
   useForMac: 0
@@ -59,3 +59,15 @@ MonoBehaviour:
     localizedPriceString: $0.01
     price: 0
     isoCurrencyCode: USD
+  - assetID: 123126
+    productName: RemoveAds
+    productType: 1
+    idGooglePlay: com.lilytec.test.removeads
+    idAmazon: 
+    idIOS: 
+    idMac: 
+    idWindows: 
+    value: 0
+    localizedPriceString: '-'
+    price: 0
+    isoCurrencyCode: 
